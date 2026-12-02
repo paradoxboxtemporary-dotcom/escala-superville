@@ -1,0 +1,5042 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden]:not([hidden="until-found" i]) {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <title>Escala da Loja</title>
+    <link rel="icon" type="image/jpeg" href="logo-superville.jpg" />
+    <link rel="apple-touch-icon" href="logo-superville.jpg" />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
+    <style>
+      /* Layout: moldura branca flutuante sobre fundo preto-esverdeado. Menu lateral no PC, abas na base no celular. Telas em cartões sobre fundo claro esverdeado. */
+      :root {
+        --font-d: "Plus Jakarta Sans", "Inter", system-ui, -apple-system,
+          "Segoe UI", sans-serif;
+        --font-b: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --stage: linear-gradient(155deg, #050806 0%, #0b1f14 55%, #15693b 140%);
+        --frame: #ffffff;
+        --canvas: #f2f7f3;
+        --card: #ffffff;
+        --card2: #e8f0ea;
+        --line: #dce6df;
+        --text: #0b120d;
+        --muted: #55665b;
+        --ink: #0b120d;
+        --on-ink: #ffffff;
+        --ink-edge: transparent;
+        --green: #11813f;
+        --on-green: #ffffff;
+        --hi: #35c677;
+        --soft: #ddf4e6;
+        --on-soft: #0b5a2b;
+        --warn-bg: #ffefcf;
+        --warn: #74470a;
+        --crit-bg: #fce3e0;
+        --crit: #952019;
+        --shadow: 0 1px 2px rgba(11, 18, 13, 0.06),
+          0 16px 40px rgba(0, 0, 0, 0.3);
+        --scrim: rgba(5, 10, 7, 0.55);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --stage: linear-gradient(
+            155deg,
+            #030504 0%,
+            #07130c 55%,
+            #0c3a21 140%
+          );
+          --frame: #0f1511;
+          --canvas: #0a0f0c;
+          --card: #141b16;
+          --card2: #1c261f;
+          --line: #26332b;
+          --text: #e9f3eb;
+          --muted: #93a69a;
+          --ink: #050806;
+          --on-ink: #ffffff;
+          --ink-edge: #2b3a31;
+          --green: #2fbf71;
+          --on-green: #04140a;
+          --hi: #4be08f;
+          --soft: #14301f;
+          --on-soft: #8ce8b4;
+          --warn-bg: #3a2b0a;
+          --warn: #ffcb6b;
+          --crit-bg: #3d1512;
+          --crit: #ff9e96;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.5),
+            0 16px 40px rgba(0, 0, 0, 0.55);
+          --scrim: rgba(0, 0, 0, 0.7);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --stage: linear-gradient(155deg, #030504 0%, #07130c 55%, #0c3a21 140%);
+        --frame: #0f1511;
+        --canvas: #0a0f0c;
+        --card: #141b16;
+        --card2: #1c261f;
+        --line: #26332b;
+        --text: #e9f3eb;
+        --muted: #93a69a;
+        --ink: #050806;
+        --on-ink: #ffffff;
+        --ink-edge: #2b3a31;
+        --green: #2fbf71;
+        --on-green: #04140a;
+        --hi: #4be08f;
+        --soft: #14301f;
+        --on-soft: #8ce8b4;
+        --warn-bg: #3a2b0a;
+        --warn: #ffcb6b;
+        --crit-bg: #3d1512;
+        --crit: #ff9e96;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.55);
+        --scrim: rgba(0, 0, 0, 0.7);
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 14px/1.45 var(--font-b);
+        background: var(--stage);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100dvh;
+        padding-block: 24px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      b {
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+      }
+      kbd {
+        font: 600 11px var(--font-b);
+        border: 1px solid currentColor;
+        border-radius: 6px;
+        padding: 1px 6px;
+        opacity: 0.55;
+        margin-left: auto;
+      }
+      @media (hover: none) {
+        kbd {
+          display: none;
+        }
+      }
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* moldura */
+      .frame {
+        max-width: 1520px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 268px minmax(0, 1fr);
+        background: var(--frame);
+        border-radius: 32px;
+        box-shadow: var(--shadow);
+        min-height: calc(100dvh - 48px);
+      }
+      .side {
+        position: sticky;
+        top: 24px;
+        align-self: start;
+        height: calc(100dvh - 48px);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        padding: 28px 18px 22px;
+        min-width: 0;
+      }
+      .main {
+        background: var(--canvas);
+        border-radius: 0 32px 32px 0;
+        padding: 28px 32px 44px;
+        min-width: 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 10px;
+      }
+      .brand b {
+        display: block;
+        font: 700 17px var(--font-d);
+        letter-spacing: -0.01em;
+        overflow-wrap: anywhere;
+      }
+      .brand small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .eyebrow {
+        font: 600 11px var(--font-b);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 0 12px 8px;
+      }
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .navi {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        text-align: left;
+        position: relative;
+      }
+      .navi:hover {
+        background: var(--card2);
+        color: var(--text);
+      }
+      .navi[aria-current="page"] {
+        background: var(--soft);
+        color: var(--on-soft);
+      }
+      .navi[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        left: -18px;
+        top: 10px;
+        bottom: 10px;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: var(--green);
+      }
+      .badge {
+        min-width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--on-green);
+        font: 700 12px/22px var(--font-b);
+        text-align: center;
+        padding: 0 6px;
+      }
+      .grow {
+        flex: 1;
+      }
+      .me {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .me > div {
+        min-width: 0;
+        flex: 1;
+      }
+      .me b,
+      .me small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .me small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* cabeçalho de tela */
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+      .top > div:first-child {
+        min-width: 0;
+      }
+      h1 {
+        font: 700 28px/1.12 var(--font-d);
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .topr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .iconbtn {
+        width: 42px;
+        height: 42px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        flex: none;
+      }
+      .iconbtn:hover {
+        background: var(--card2);
+      }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .live i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--hi);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--hi) 25%, transparent);
+      }
+
+      /* avatar */
+      .av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: inline-grid;
+        place-items: center;
+        font: 700 12px var(--font-d);
+        flex: none;
+        letter-spacing: 0.02em;
+      }
+      .av0 {
+        background: var(--green);
+        color: var(--on-green);
+      }
+      .av1 {
+        background: var(--ink);
+        color: var(--on-ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+      }
+      .av2 {
+        background: var(--soft);
+        color: var(--on-soft);
+      }
+      .av3 {
+        background: var(--card2);
+        color: var(--text);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      /* botões e chips */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 16px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .btn.sm {
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      .btn.primary {
+        background: var(--green);
+        color: var(--on-green);
+      }
+      .btn.primary:hover {
+        filter: brightness(1.08);
+      }
+      .btn.dark {
+        background: var(--ink);
+        color: var(--on-ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+      }
+      .btn.ghost {
+        background: var(--card);
+        border-color: var(--line);
+      }
+      .btn.ghost:hover {
+        background: var(--card2);
+      }
+      .btn.soft {
+        background: var(--soft);
+        color: var(--on-soft);
+      }
+      .btn.danger {
+        background: var(--crit-bg);
+        color: var(--crit);
+      }
+      .btn[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      a.btn {
+        color: inherit;
+        text-decoration: none;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font: 600 12px var(--font-b);
+        background: var(--card2);
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .chip.g {
+        background: var(--soft);
+        color: var(--on-soft);
+      }
+      .chip.w {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+      .chip.c {
+        background: var(--crit-bg);
+        color: var(--crit);
+      }
+      .chip.k {
+        background: var(--ink);
+        color: var(--on-ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+      }
+      .seg {
+        display: inline-flex;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      .seg button {
+        height: 34px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .seg button.on {
+        background: var(--green);
+        color: var(--on-green);
+      }
+      .note {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+        background: var(--card2);
+      }
+      .note.g {
+        background: var(--soft);
+        color: var(--on-soft);
+      }
+      .note.w {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+      .note.c {
+        background: var(--crit-bg);
+        color: var(--crit);
+      }
+
+      /* atalhos */
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .tiles.t3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 64px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        text-align: left;
+      }
+      .tile:hover:not([disabled]) {
+        background: var(--card2);
+      }
+      .tile span {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .tile small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .tile.primary {
+        background: var(--green);
+        color: var(--on-green);
+        border-color: transparent;
+      }
+      .tile.primary small {
+        color: inherit;
+        opacity: 0.85;
+      }
+      .tile.primary:hover:not([disabled]) {
+        background: var(--green);
+        filter: brightness(1.08);
+      }
+      .tile.done {
+        background: var(--soft);
+        color: var(--on-soft);
+        border-color: transparent;
+      }
+      .tile.done small {
+        color: inherit;
+      }
+      .tile[disabled] {
+        cursor: default;
+        opacity: 0.85;
+      }
+      .tile .ic {
+        flex: none;
+      }
+
+      /* cartões-resumo */
+      .sum {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .sumcard {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        padding: 18px 18px 26px;
+        min-height: 132px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .sumcard .l {
+        font-weight: 600;
+        font-size: 13px;
+        opacity: 0.88;
+      }
+      .sumcard .n {
+        font: 700 34px/1.1 var(--font-d);
+        letter-spacing: -0.02em;
+      }
+      .sumcard .s {
+        font-size: 12.5px;
+        opacity: 0.85;
+      }
+      .sumcard .bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 8px;
+        background: linear-gradient(
+          90deg,
+          var(--bh) var(--p),
+          var(--bl) var(--p)
+        );
+      }
+      .c-ink {
+        background: var(--ink);
+        color: var(--on-ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+        --bh: var(--hi);
+        --bl: rgba(255, 255, 255, 0.16);
+      }
+      .c-green {
+        background: var(--green);
+        color: var(--on-green);
+        --bh: color-mix(in srgb, var(--on-green) 85%, transparent);
+        --bl: color-mix(in srgb, var(--on-green) 22%, transparent);
+      }
+      .c-soft {
+        background: var(--soft);
+        color: var(--on-soft);
+        --bh: var(--green);
+        --bl: color-mix(in srgb, var(--on-soft) 16%, transparent);
+      }
+      .c-line {
+        background: var(--card);
+        color: var(--text);
+        box-shadow: inset 0 0 0 1px var(--line);
+        --bh: var(--ink);
+        --bl: var(--card2);
+      }
+
+      /* quadro do dia */
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+      .board.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .col {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        min-width: 0;
+      }
+      .col-h {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .col-h h3 {
+        font: 700 16px var(--font-d);
+        flex: 1;
+      }
+      .item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .item:first-of-type {
+        border-top: 0;
+      }
+      .item .who {
+        flex: 1 1 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+      }
+      .item .who > span:last-child {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .item b,
+      .item small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .item small {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .item .end {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding-left: 46px;
+      }
+      .item .end:empty {
+        display: none;
+      }
+      .empty-col {
+        color: var(--muted);
+        padding: 14px 0 4px;
+      }
+      .empty {
+        background: var(--card);
+        border: 1px dashed var(--line);
+        border-radius: 20px;
+        padding: 40px 24px;
+        text-align: center;
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+      }
+      .empty h2 {
+        font: 700 20px var(--font-d);
+      }
+      .empty p {
+        color: var(--muted);
+        max-width: 44ch;
+      }
+
+      /* pedidos */
+      .req {
+        display: grid;
+        gap: 8px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--canvas);
+        margin-top: 10px;
+      }
+      .req-h {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+      }
+      .req-h > div {
+        flex: 1 1 140px;
+        min-width: 0;
+      }
+      .req-h b,
+      .req-h small {
+        display: block;
+      }
+      .req-h small {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .req-m {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .req-n {
+        font-size: 13px;
+      }
+      .req-a {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .req-a:empty {
+        display: none;
+      }
+      .rule {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: var(--soft);
+        color: var(--on-soft);
+        margin-bottom: 20px;
+      }
+
+      /* grade semanal */
+      .tablewrap {
+        overflow-x: auto;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+      }
+      table.grid {
+        border-collapse: separate;
+        border-spacing: 0;
+        min-width: 1000px;
+        width: 100%;
+      }
+      .grid th,
+      .grid td {
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      .grid tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+      .grid thead th {
+        font-weight: 600;
+        color: var(--muted);
+        text-align: center;
+        padding: 14px 8px;
+        background: var(--card);
+      }
+      .grid .dw {
+        display: block;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .grid .dn {
+        display: inline-grid;
+        place-items: center;
+        min-width: 34px;
+        height: 34px;
+        margin-top: 4px;
+        border-radius: 50%;
+        font: 700 16px var(--font-d);
+        color: var(--text);
+      }
+      .grid th.today .dn {
+        background: var(--green);
+        color: var(--on-green);
+      }
+      .grid td.today {
+        background: color-mix(in srgb, var(--soft) 40%, var(--card));
+      }
+      .grid .sticky {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--card);
+        text-align: left;
+        border-right: 1px solid var(--line);
+        min-width: 196px;
+      }
+      .grid th.name {
+        font-weight: 400;
+        color: var(--text);
+      }
+      .grid .nm {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .grid .nm span:last-child {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .grid .nm small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+        min-height: 56px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        text-align: left;
+        background: transparent;
+        position: relative;
+      }
+      button.cell:hover {
+        box-shadow: 0 0 0 2px var(--green);
+      }
+      .cell b {
+        font: 700 13px var(--font-d);
+        font-variant-numeric: tabular-nums;
+      }
+      .cell small {
+        font-size: 11.5px;
+        opacity: 0.85;
+      }
+      .cell.work {
+        background: var(--soft);
+        color: var(--on-soft);
+      }
+      .cell.off {
+        border: 1px dashed var(--line);
+        color: var(--muted);
+      }
+      .cell.extra {
+        background: var(--ink);
+        color: var(--on-ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+      }
+      .cell .dot {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.55;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .legend i {
+        width: 22px;
+        height: 12px;
+        border-radius: 6px;
+        display: inline-block;
+      }
+      .lg-w {
+        background: var(--soft);
+      }
+      .lg-o {
+        border: 1px dashed var(--muted);
+      }
+      .lg-x {
+        background: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+      }
+      .daychips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        margin-bottom: 16px;
+        padding-bottom: 4px;
+      }
+      .daychips button {
+        flex: none;
+        min-width: 58px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 8px 10px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .daychips button small {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      .daychips button b {
+        font: 700 16px var(--font-d);
+      }
+      .daychips button.on {
+        background: var(--green);
+        color: var(--on-green);
+        border-color: transparent;
+      }
+      .daychips button.on small {
+        color: inherit;
+      }
+      .dayrow {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        padding: 12px 16px;
+        border-top: 1px solid var(--line);
+        width: 100%;
+        background: none;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        text-align: left;
+      }
+      .dayrow:first-child {
+        border-top: 0;
+      }
+      button.dayrow:hover {
+        background: var(--card2);
+      }
+      .dayrow .nm {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .dayrow .nm span:last-child {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .dayrow small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .axis {
+        position: relative;
+        height: 18px;
+        margin: 0 16px 0 262px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .axis span {
+        position: absolute;
+        transform: translateX(-50%);
+      }
+      .tl {
+        position: relative;
+        height: 28px;
+        border-radius: 999px;
+        background: var(--card2);
+        overflow: hidden;
+      }
+      .tl.off {
+        background: repeating-linear-gradient(
+          135deg,
+          var(--card2) 0 6px,
+          transparent 6px 12px
+        );
+        border: 1px dashed var(--line);
+      }
+      .tl i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: 999px;
+        background: var(--green);
+      }
+      .tl i.x {
+        background: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--ink-edge);
+      }
+      .tl u {
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        margin: -6px 0 0 -6px;
+        border-radius: 50%;
+        background: var(--on-green);
+        border: 3px solid var(--ink);
+        text-decoration: none;
+      }
+
+      /* equipe */
+      .team {
+        display: grid;
+        gap: 12px;
+      }
+      .mem {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 14px 16px;
+      }
+      .mem .nm {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .mem .nm span:last-child {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .mem small {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .pat {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(70px, 1fr));
+        gap: 6px;
+        overflow-x: auto;
+      }
+      .pat div {
+        border-radius: 10px;
+        padding: 6px 8px;
+        background: var(--soft);
+        color: var(--on-soft);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        display: flex;
+        flex-direction: column;
+      }
+      .pat div.o {
+        background: transparent;
+        border: 1px dashed var(--line);
+        color: var(--muted);
+      }
+      .pat small {
+        color: inherit;
+        opacity: 0.8;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* relatório */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .kpi .n {
+        font: 700 28px/1.1 var(--font-d);
+      }
+      .kpi .l {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+      }
+      .status > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .rsec {
+        margin-bottom: 20px;
+      }
+      .rsec h3 {
+        font: 700 16px var(--font-d);
+        margin-bottom: 10px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      table.rt {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 560px;
+      }
+      .rt th {
+        font: 600 11.5px var(--font-b);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .rt td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+      }
+      .rt tr:last-child td {
+        border-bottom: 0;
+      }
+      .rt .none {
+        color: var(--muted);
+      }
+
+      /* formulários */
+      .field {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .field > label,
+      .field > .lab {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .field input:not([type="checkbox"]):not([type="radio"]),
+      .field select,
+      .field textarea {
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        width: 100%;
+      }
+      .field textarea {
+        height: auto;
+        min-height: 88px;
+        padding: 10px 12px;
+        resize: vertical;
+      }
+      .field input[readonly] {
+        background: var(--card2);
+      }
+      .row2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .hint {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .err {
+        font-size: 13px;
+        color: var(--crit);
+        background: var(--crit-bg);
+        padding: 10px 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+      .opts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .opt {
+        display: inline-flex;
+        align-items: center;
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .opt input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .opt:has(input:checked) {
+        background: var(--green);
+        color: var(--on-green);
+        border-color: transparent;
+      }
+      .opt:has(input:focus-visible) {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .prow {
+        display: grid;
+        grid-template-columns: 110px 1fr 20px 1fr;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .prow label.chk {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 600;
+      }
+      .prow input[type="time"] {
+        height: 40px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        width: 100%;
+      }
+      .prow input[disabled] {
+        opacity: 0.4;
+      }
+      .prow span {
+        text-align: center;
+        color: var(--muted);
+      }
+      .cfg {
+        max-width: 640px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+      }
+
+      /* painel lateral */
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: var(--scrim);
+        z-index: 50;
+      }
+      .sheet {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(480px, 100%);
+        background: var(--frame);
+        z-index: 51;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow);
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      .sh-h {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 22px 24px 8px;
+      }
+      .sh-h h2 {
+        font: 700 20px var(--font-d);
+        letter-spacing: -0.01em;
+      }
+      .sh-form {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+      }
+      .sh-b {
+        padding: 12px 24px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .sh-f {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 14px 24px calc(18px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--line);
+      }
+      .sh-f .btn.primary {
+        flex: 1;
+        min-width: 140px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .sheet {
+          animation: slide 0.18s ease-out;
+        }
+        @keyframes slide {
+          from {
+            transform: translateX(24px);
+            opacity: 0;
+          }
+        }
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 28px;
+        z-index: 60;
+        max-width: min(560px, calc(100% - 32px));
+        background: var(--ink);
+        color: var(--on-ink);
+        border-radius: 14px;
+        padding: 12px 14px 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+        box-shadow: var(--shadow);
+        box-shadow: var(--shadow), inset 0 0 0 1px var(--ink-edge);
+      }
+      .toast a,
+      .toast button {
+        color: var(--hi);
+        font-weight: 700;
+        background: none;
+        border: 0;
+        padding: 0;
+        text-decoration: underline;
+      }
+
+      .skel {
+        display: grid;
+        gap: 16px;
+      }
+      .sk {
+        height: 88px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .sk.h {
+        height: 44px;
+        width: min(320px, 70%);
+      }
+
+      @media (max-width: 1180px) {
+        .board,
+        .board.three {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sum,
+        .tiles,
+        .kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tiles.t3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .mem {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .mem .pat {
+          grid-column: 1/-1;
+          order: 3;
+        }
+      }
+      @media (max-width: 960px) {
+        body {
+          padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        }
+        .frame {
+          grid-template-columns: minmax(0, 1fr);
+          border-radius: 24px;
+        }
+        .side {
+          display: none;
+        }
+        kbd {
+          display: none;
+        }
+        .main {
+          border-radius: 24px;
+          padding: 20px 16px 32px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        nav.tabbar {
+          display: flex;
+        }
+        .toast {
+          bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+        }
+        .sheet {
+          top: auto;
+          left: 0;
+          right: 0;
+          width: auto;
+          max-height: 92dvh;
+          border-radius: 24px 24px 0 0;
+          padding-top: 0;
+        }
+        .dayrow {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .axis {
+          margin: 0 16px 0 16px;
+        }
+      }
+      @media (max-width: 640px) {
+        .board,
+        .board.three {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sumcard .n {
+          font-size: 28px;
+        }
+        .tile {
+          min-height: 56px;
+          padding: 10px 12px;
+        }
+        .tile small {
+          display: none;
+        }
+        .tile.primary small,
+        .tile.done small {
+          display: block;
+        }
+        .row2 {
+          grid-template-columns: 1fr;
+        }
+        .prow {
+          grid-template-columns: 96px 1fr 16px 1fr;
+        }
+      }
+      .tabbar {
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        justify-content: space-around;
+        gap: 4px;
+        background: var(--frame);
+        border-top: 1px solid var(--line);
+        padding: 8px max(12px, env(safe-area-inset-right, 0px))
+          calc(8px + env(safe-area-inset-bottom, 0px))
+          max(12px, env(safe-area-inset-left, 0px));
+      }
+      .tab {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 4px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        position: relative;
+      }
+      .tab[aria-current="page"] {
+        color: var(--on-soft);
+        background: var(--soft);
+      }
+      .tab .badge {
+        position: absolute;
+        top: 0;
+        right: 18%;
+        min-width: 18px;
+        height: 18px;
+        font-size: 11px;
+        line-height: 18px;
+      }
+      @media (min-width: 961px) {
+        .tabbar {
+          display: none !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      /* tela de carregamento (splash) */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        background: var(--stage);
+        transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.55s;
+      }
+      #splash.hide {
+        opacity: 0;
+        transform: scale(1.04);
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .splash-logo {
+        width: min(220px, 55vw);
+        mix-blend-mode: lighten;
+        opacity: 0;
+        animation: svIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+          svPulse 2.4s ease-in-out 0.8s infinite;
+      }
+      .splash-bar {
+        width: 110px;
+        height: 3px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        position: relative;
+        opacity: 0;
+        animation: svFade 0.5s ease 0.3s forwards;
+      }
+      .splash-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        border-radius: 99px;
+        background: var(--hi);
+        animation: svSlide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      @keyframes svIn {
+        from {
+          opacity: 0;
+          transform: scale(0.88) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      @keyframes svPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.035);
+        }
+      }
+      @keyframes svFade {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes svSlide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(260%);
+        }
+      }
+    </style>
+    <div id="splash" aria-label="Carregando Super Ville">
+      <img src="logo-superville.jpg" alt="Super Ville" class="splash-logo" />
+      <div class="splash-bar"></div>
+    </div>
+    <div class="frame" id="frame">
+      <aside class="side" id="side"></aside>
+      <main class="main" id="main" tabindex="-1"></main>
+    </div>
+    <nav class="tabbar" id="tabbar" aria-label="Navegação"></nav>
+    <div class="scrim" id="scrim" hidden></div>
+    <section
+      class="sheet"
+      id="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheetTitle"
+      hidden
+    ></section>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div
+      id="loginBox"
+      hidden
+      style="
+        min-height: calc(100dvh - 48px);
+        display: grid;
+        place-items: center;
+        padding: 16px;
+      "
+    >
+      <form id="loginForm" class="cfg" style="width: min(380px, 100%)">
+        <h2 style="font: 700 22px var(--font-d); margin-bottom: 6px">
+          Super Ville
+        </h2>
+        <p class="sub" style="margin-bottom: 20px">
+          Entre para acessar a escala da loja.
+        </p>
+        <div id="loginErr" class="err" hidden></div>
+        <div class="field">
+          <label for="lEmail">E-mail</label>
+          <input
+            id="lEmail"
+            type="email"
+            required
+            placeholder="fiscal@superville.com"
+          />
+        </div>
+        <div class="field">
+          <label for="lPass">Senha</label>
+          <input id="lPass" type="password" required placeholder="••••••••" />
+        </div>
+        <button class="btn primary" type="submit" style="width: 100%">
+          Entrar
+        </button>
+      </form>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        /*PURE-START*/
+        const pad = (n) => String(n).padStart(2, "0");
+        function iso(d) {
+          return (
+            d.getFullYear() +
+            "-" +
+            pad(d.getMonth() + 1) +
+            "-" +
+            pad(d.getDate())
+          );
+        }
+        function parse(s) {
+          const p = s.split("-").map(Number);
+          return new Date(p[0], p[1] - 1, p[2]);
+        }
+        function addDays(s, n) {
+          const d = parse(s);
+          d.setDate(d.getDate() + n);
+          return iso(d);
+        }
+        function wday(s) {
+          return parse(s).getDay();
+        }
+        function mondayOf(s) {
+          const w = wday(s);
+          return addDays(s, w === 0 ? -6 : 1 - w);
+        }
+        function monthStart(s) {
+          return s.slice(0, 8) + "01";
+        }
+        function monthEnd(s) {
+          const d = parse(monthStart(s));
+          d.setMonth(d.getMonth() + 1);
+          d.setDate(0);
+          return iso(d);
+        }
+        function addMonth(s, n) {
+          const d = parse(monthStart(s));
+          d.setMonth(d.getMonth() + n);
+          return iso(d);
+        }
+        function toMin(t) {
+          const p = t.split(":").map(Number);
+          return p[0] * 60 + p[1];
+        }
+        function isTime(t) {
+          return /^\d{2}:\d{2}$/.test(t || "") && toMin(t) < 1440;
+        }
+        function prevBiz(s, biz) {
+          let d = addDays(s, -1),
+            g = 0;
+          while (biz.indexOf(wday(d)) < 0 && g++ < 14) d = addDays(d, -1);
+          return d;
+        }
+        function timeProblem(s, e, open, close) {
+          if (!isTime(s) || !isTime(e)) return "Informe o início e o fim.";
+          const a = toMin(s),
+            b = toMin(e);
+          if (b <= a) return "O fim precisa ser depois do início.";
+          if (a < toMin(open) || b > toMin(close))
+            return (
+              "O horário precisa ficar entre " + open + " e " + close + "."
+            );
+          return "";
+        }
+        function arrivalState(cell, isToday, nowMin, tol) {
+          if (cell.arrival)
+            return { k: "in", delta: toMin(cell.arrival) - toMin(cell.s) };
+          if (!isToday) return { k: "none" };
+          const late = nowMin - toMin(cell.s);
+          return late > tol ? { k: "late", late: late } : { k: "wait" };
+        }
+        /*PURE-END*/
+
+        const DOW = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+        const DOWF = [
+          "domingo",
+          "segunda-feira",
+          "terça-feira",
+          "quarta-feira",
+          "quinta-feira",
+          "sexta-feira",
+          "sábado",
+        ];
+        const LAB = {
+          1: "Segunda",
+          2: "Terça",
+          3: "Quarta",
+          4: "Quinta",
+          5: "Sexta",
+          6: "Sábado",
+          0: "Domingo",
+        };
+        const MON = [
+          "jan",
+          "fev",
+          "mar",
+          "abr",
+          "mai",
+          "jun",
+          "jul",
+          "ago",
+          "set",
+          "out",
+          "nov",
+          "dez",
+        ];
+        const MONF = [
+          "janeiro",
+          "fevereiro",
+          "março",
+          "abril",
+          "maio",
+          "junho",
+          "julho",
+          "agosto",
+          "setembro",
+          "outubro",
+          "novembro",
+          "dezembro",
+        ];
+        const ORDER = [1, 2, 3, 4, 5, 6, 0];
+        const DEF = {
+          name: "Escala da loja",
+          open: "06:55",
+          close: "21:00",
+          tol: 10,
+          biz: [1, 2, 3, 4, 5, 6],
+          fiscal: "",
+          gerente: "",
+          gerenteWa: "",
+        };
+
+        const today = () => iso(new Date());
+        const nowMin = () => {
+          const d = new Date();
+          return d.getHours() * 60 + d.getMinutes();
+        };
+        const nowHM = () => {
+          const d = new Date();
+          return pad(d.getHours()) + ":" + pad(d.getMinutes());
+        };
+        const fmtShort = (s) =>
+          DOW[wday(s)] + " " + s.slice(8) + "/" + s.slice(5, 7);
+        const fmtBR = (s) =>
+          s.slice(8) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
+        const fmtLong = (s) => {
+          const d = parse(s);
+          return (
+            DOWF[d.getDay()] + ", " + d.getDate() + " de " + MONF[d.getMonth()]
+          );
+        };
+        const fmtWeek = (wk) => {
+          const a = parse(wk),
+            b = parse(addDays(wk, 6));
+          return (
+            a.getDate() +
+            " " +
+            MON[a.getMonth()] +
+            " – " +
+            b.getDate() +
+            " " +
+            MON[b.getMonth()] +
+            " " +
+            b.getFullYear()
+          );
+        };
+        const fmtStamp = (t) => {
+          const d = new Date(t);
+          return isNaN(d)
+            ? ""
+            : DOW[d.getDay()] +
+                " " +
+                pad(d.getDate()) +
+                "/" +
+                pad(d.getMonth() + 1) +
+                " " +
+                pad(d.getHours()) +
+                ":" +
+                pad(d.getMinutes());
+        };
+        const esc = (s) =>
+          String(s == null ? "" : s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              }[c])
+          );
+        const $ = (id) => document.getElementById(id);
+
+        const S = {
+          cfg: Object.assign({}, DEF),
+          emps: new Map(),
+          entries: new Map(),
+          reqs: new Map(),
+          reports: new Map(),
+          ready: {
+            cfg: false,
+            emps: false,
+            entries: false,
+            reqs: false,
+            reports: false,
+          },
+          view: "hoje",
+          day: today(),
+          rep: "mes",
+          names: {},
+          user: null,
+          meId: null,
+          meName: "",
+          mode: window.innerWidth < 700 ? "dia" : "semana",
+          db: null,
+          dl: null,
+          canWrite: null,
+          noDb: false,
+          slow: false,
+          sheet: false,
+          entKey: "",
+          entUnsub: null,
+        };
+
+        /* ---------- ícones ---------- */
+        const P = {
+          clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+          calendar:
+            '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+          inbox:
+            '<path d="M4 13l2.2-7A2 2 0 018.1 4.6h7.8a2 2 0 011.9 1.4L20 13"/><path d="M4 13v4a2 2 0 002 2h12a2 2 0 002-2v-4h-4.5l-1 2h-5l-1-2z"/>',
+          file: '<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+          users:
+            '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3 3 0 010 5.6M18 14.4c1.7.6 2.7 2.2 3 4.6"/>',
+          settings:
+            '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+          plus: '<path d="M12 5v14M5 12h14"/>',
+          check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+          x: '<path d="M6 6l12 12M18 6L6 18"/>',
+          left: '<path d="M14.5 6l-6 6 6 6"/>',
+          right: '<path d="M9.5 6l6 6-6 6"/>',
+          copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0013.5 4h-7A2.5 2.5 0 004 6.5v7A2.5 2.5 0 006.5 16H8"/>',
+          down: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',
+          send: '<path d="M4 12l16-8-6 16-3-7z"/>',
+          login:
+            '<path d="M10 5H6.5A2.5 2.5 0 004 7.5v9A2.5 2.5 0 006.5 19H10"/><path d="M14 8l4 4-4 4M18 12H9"/>',
+          sun: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M6 18l1.4-1.4M16.6 7.4L18 6"/>',
+          brief:
+            '<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3.5 12.5h17"/>',
+          edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+          swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+          user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+          shield:
+            '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+          eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+        };
+        const ic = (n, c) =>
+          '<svg class="ic ' +
+          (c || "") +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          (P[n] || "") +
+          "</svg>";
+        const mark = () =>
+          '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="var(--green)"/><rect x="8" y="10" width="14" height="4" rx="2" fill="var(--on-green)"/><rect x="13" y="16" width="15" height="4" rx="2" fill="var(--on-green)" opacity=".8"/><rect x="8" y="22" width="10" height="4" rx="2" fill="var(--on-green)" opacity=".6"/></svg>';
+        function avatar(name) {
+          const w = String(name || "?")
+            .split(/\s+/)
+            .filter(Boolean);
+          const ini = (
+            (w[0] || "?")[0] + (w.length > 1 ? w[w.length - 1][0] : "")
+          ).toUpperCase();
+          let h = 0;
+          for (const ch of String(name || ""))
+            h = (h * 31 + ch.charCodeAt(0)) % 4;
+          return (
+            '<span class="av av' +
+            h +
+            '" aria-hidden="true">' +
+            esc(ini) +
+            "</span>"
+          );
+        }
+
+        /* ---------- dados ---------- */
+        const mgr = () => S.canWrite !== false;
+        const canEditEmp = () => mgr();
+        const turnoLabel = (t) => (t === "tarde" ? "Tarde" : "Manhã");
+        function cmpEmp(a, b) {
+          const t = { manha: 0, tarde: 1 };
+          return (
+            (t[a.turno] == null ? 2 : t[a.turno]) -
+              (t[b.turno] == null ? 2 : t[b.turno]) ||
+            String(a.name).localeCompare(String(b.name), "pt-BR")
+          );
+        }
+        const emps = () =>
+          [...S.emps.values()].filter((e) => e.active !== false).sort(cmpEmp);
+        function empDoc(e) {
+          const o = Object.assign({}, e);
+          delete o.id;
+          return o;
+        }
+        function cellFor(emp, date) {
+          const en = S.entries.get(emp.id + "_" + date);
+          if (en)
+            return {
+              type: en.type,
+              s: en.s || "",
+              e: en.e || "",
+              arrival: en.arrival || "",
+              note: en.note || "",
+              reqId: en.reqId || "",
+              src: "entry",
+            };
+          const p = emp.pattern && emp.pattern[wday(date)];
+          if (p && p.s && p.e)
+            return {
+              type: "work",
+              s: p.s,
+              e: p.e,
+              arrival: "",
+              note: "",
+              reqId: "",
+              src: "pattern",
+            };
+          return {
+            type: "off",
+            s: "",
+            e: "",
+            arrival: "",
+            note: "",
+            reqId: "",
+            src: "default",
+          };
+        }
+        function defHours(emp, date) {
+          const p = emp && emp.pattern;
+          if (!p) return { s: "", e: "" };
+          if (date && p[wday(date)]) return p[wday(date)];
+          for (const d of ORDER) if (p[d] && p[d].s) return p[d];
+          return { s: "", e: "" };
+        }
+
+        const byReq = (a, b) =>
+          a.date.localeCompare(b.date) ||
+          String(a.loggedAt || "").localeCompare(String(b.loggedAt || ""));
+        const nameOf = (id) => {
+          const e = S.emps.get(id);
+          return e ? e.name : "Funcionária removida";
+        };
+        const newId = (p) =>
+          p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+        function failMsg(e) {
+          const c = e && e.code;
+          if (c === "invalid_argument")
+            return "Sem permissão para salvar. Peça acesso de colaborador a quem compartilhou a escala.";
+          if (c === "quota_exceeded")
+            return "O limite de dados da escala foi atingido.";
+          if (c === "resource_exhausted")
+            return "Muitas ações seguidas. Espere um instante e tente de novo.";
+          return "Não foi possível salvar. Confira a conexão e tente de novo.";
+        }
+        async function W(fn) {
+          if (!S.db) {
+            toast("A escala não está conectada. Abra pelo Claude.");
+            return false;
+          }
+          if (S.canWrite === false) {
+            toast(
+              "Seu acesso é somente leitura. Peça acesso de colaborador a quem compartilhou a escala."
+            );
+            return false;
+          }
+          try {
+            await fn();
+            return true;
+          } catch (e) {
+            toast(failMsg(e));
+            return false;
+          }
+        }
+        function saveEntry(empId, date, f) {
+          const o = {
+            emp: empId,
+            date: date,
+            type: f.type,
+            s: f.s || null,
+            e: f.e || null,
+            arrival: f.arrival || null,
+            note: f.note || "",
+            byId: S.meId || null,
+            at: new Date().toISOString(),
+          };
+          if (f.reqId) o.reqId = f.reqId;
+          return S.db.doc("entries/" + empId + "_" + date).set(o);
+        }
+
+        /* ---------- assinaturas ---------- */
+        function mark2(k) {
+          S.ready[k] = true;
+          if (k === "reqs" || k === "reports") resolveNames();
+          sched();
+        }
+        function subscribe() {
+          const db = S.db,
+            er = () => {
+              S.slow = true;
+              sched();
+            };
+          db.doc("config/main").onSnapshot((s) => {
+            S.cfg = Object.assign({}, DEF, s.exists ? s.data() : {});
+            mark2("cfg");
+          }, er);
+          db.collection("emps").onSnapshot((q) => {
+            S.emps = new Map(
+              q.docs.map((d) => [d.id, Object.assign({ id: d.id }, d.data())])
+            );
+            mark2("emps");
+          }, er);
+          db.collection("requests")
+            .where("date", ">=", addDays(today(), -400))
+            .onSnapshot((q) => {
+              S.reqs = new Map(
+                q.docs.map((d) => [d.id, Object.assign({ id: d.id }, d.data())])
+              );
+              mark2("reqs");
+            }, er);
+          db.collection("reports").onSnapshot((q) => {
+            S.reports = new Map(q.docs.map((d) => [d.id, d.data()]));
+            mark2("reports");
+          }, er);
+          ensureEntries();
+          setTimeout(() => {
+            if (
+              !(S.ready.cfg && S.ready.emps && S.ready.reqs && S.ready.entries)
+            ) {
+              S.slow = true;
+              sched();
+            }
+          }, 10000);
+        }
+        function entRange() {
+          if (S.view === "relatorio" && S.rep === "mes")
+            return [monthStart(S.day), monthEnd(S.day)];
+          const w = mondayOf(S.view === "hoje" ? today() : S.day);
+          return [w, addDays(w, 6)];
+        }
+        function ensureEntries() {
+          if (!S.db) return;
+          const r = entRange(),
+            key = r[0] + "_" + r[1];
+          if (key === S.entKey) return;
+          if (S.entUnsub) S.entUnsub();
+          S.entKey = key;
+          S.ready.entries = false;
+          S.entries = new Map();
+          S.entUnsub = S.db
+            .collection("entries")
+            .where("date", ">=", r[0])
+            .where("date", "<=", r[1])
+            .onSnapshot(
+              (q) => {
+                S.entries = new Map(q.docs.map((d) => [d.id, d.data()]));
+                mark2("entries");
+              },
+              () => {
+                S.slow = true;
+                sched();
+              }
+            );
+        }
+        function stepDay(dir) {
+          if (S.view === "relatorio")
+            S.day =
+              S.rep === "mes" ? addMonth(S.day, dir) : addDays(S.day, 7 * dir);
+          else
+            S.day = addDays(
+              S.day,
+              (S.view === "escala" && S.mode === "dia" ? 1 : 7) * dir
+            );
+        }
+        async function resolveNames() {
+          if (!S.user) return;
+          const ids = new Set();
+          S.reports.forEach((r) => {
+            if (r && r.byId) ids.add(r.byId);
+          });
+          const need = [...ids].filter((i) => !(i in S.names));
+          if (!need.length) return;
+          try {
+            const p = await S.user.profiles(need);
+            need.forEach((i) => {
+              S.names[i] = (p[i] && p[i].name) || "";
+            });
+          } catch (e) {
+            need.forEach((i) => {
+              S.names[i] = "";
+            });
+          }
+          sched();
+        }
+
+        /* ---------- renderização ---------- */
+        let raf = 0;
+        function sched() {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            render();
+          });
+        }
+        function top(title, sub, right) {
+          return (
+            '<header class="top"><div><h1>' +
+            title +
+            '</h1><p class="sub">' +
+            sub +
+            '</p></div><div class="topr">' +
+            (right || "") +
+            (S.db && !mgr()
+              ? '<span class="chip">Somente leitura</span>'
+              : "") +
+            (S.db && !S.slow
+              ? '<span class="live"><i></i>Ao vivo</span>'
+              : "") +
+            (S.db && mgr()
+              ? '<button class="iconbtn" data-act="nav" data-v="ajustes" aria-label="Ajustes">' +
+                ic("settings") +
+                "</button>"
+              : "") +
+            "</div></header>"
+          );
+        }
+        function navItems() {
+          const a = [
+            { v: "hoje", l: "Hoje", i: "clock", k: "H" },
+            { v: "escala", l: "Escala", i: "calendar", k: "E" },
+            { v: "pedidos", l: "Avisos", i: "brief", k: "P" },
+            { v: "relatorio", l: "Relatório", i: "file", k: "R" },
+          ];
+          if (mgr()) a.push({ v: "equipe", l: "Equipe", i: "users", k: "" });
+          return a;
+        }
+
+        function renderNav() {
+          const items = navItems();
+          const who =
+            S.meName ||
+            (mgr() ? S.cfg.fiscal || "Fiscal" : S.cfg.gerente || "Gerente");
+          $("side").innerHTML =
+            '<div class="brand">' +
+            mark() +
+            "<div><b>" +
+            esc(S.cfg.name) +
+            "</b><small>Escala de horários</small></div></div>" +
+            '<nav class="nav" aria-label="Principal"><p class="eyebrow">Principal</p>' +
+            items
+              .map(
+                (i) =>
+                  '<button class="navi" data-act="nav" data-v="' +
+                  i.v +
+                  '"' +
+                  (S.view === i.v ? ' aria-current="page"' : "") +
+                  ">" +
+                  ic(i.i) +
+                  "<span>" +
+                  i.l +
+                  "</span>" +
+                  (i.k ? "<kbd>" + i.k + "</kbd>" : "") +
+                  "</button>"
+              )
+              .join("") +
+            (mgr()
+              ? '<p class="eyebrow" style="padding-top:18px">Gestão</p><button class="navi" data-act="nav" data-v="ajustes"' +
+                (S.view === "ajustes" ? ' aria-current="page"' : "") +
+                ">" +
+                ic("settings") +
+                "<span>Ajustes</span></button>"
+              : "") +
+            '</nav><div class="grow"></div>' +
+            '<div class="me">' +
+            avatar(who) +
+            "<div><b>" +
+            esc(who) +
+            "</b><small>" +
+            (mgr() ? "Edita a escala" : "Somente leitura") +
+            "</small></div></div>";
+          $("tabbar").innerHTML = items
+            .map(
+              (i) =>
+                '<button class="tab" data-act="nav" data-v="' +
+                i.v +
+                '"' +
+                (S.view === i.v ? ' aria-current="page"' : "") +
+                ">" +
+                ic(i.i) +
+                "<span>" +
+                i.l +
+                "</span></button>"
+            )
+            .join("");
+        }
+        function render() {
+          const frame = $("frame");
+          frame.hidden = false;
+          if (S.noDb) {
+            $("side").innerHTML = "";
+            $("tabbar").innerHTML = "";
+            $("main").innerHTML =
+              top("Escala da loja", "Sem conexão com os dados") +
+              '<div class="empty"><h2>Abra esta escala dentro do Claude</h2><p>Os horários ficam guardados na página compartilhada. Aberta fora do Claude, ela não consegue carregar nem salvar nada.</p></div>';
+            return;
+          }
+          if (!mgr() && ["equipe", "ajustes"].indexOf(S.view) >= 0)
+            S.view = "hoje";
+          renderNav();
+          const needE = ["hoje", "escala", "relatorio"].indexOf(S.view) >= 0;
+          const ok =
+            S.ready.cfg &&
+            S.ready.emps &&
+            S.ready.reqs &&
+            (!needE || S.ready.entries) &&
+            (S.view !== "relatorio" || S.ready.reports);
+          if (!ok) {
+            $("main").innerHTML = skeleton();
+            return;
+          }
+          const f = document.activeElement;
+          if (
+            S.view === "ajustes" &&
+            f &&
+            f.closest &&
+            f.closest("#cfgForm") &&
+            $("cfgForm")
+          )
+            return;
+          const V = {
+            hoje: vHoje,
+            escala: vEscala,
+            pedidos: vPedidos,
+            relatorio: vRelatorio,
+            equipe: vEquipe,
+            ajustes: vAjustes,
+          };
+          $("main").innerHTML = (V[S.view] || vHoje)();
+        }
+        function skeleton() {
+          return (
+            '<div class="skel"><div class="sk h"></div><div class="sk"></div><div class="sk" style="height:220px"></div>' +
+            (S.slow
+              ? '<p class="note w"><b>Os dados ainda não chegaram.</b><span>Confira a conexão. A escala aparece sozinha quando a conexão voltar.</span></p>'
+              : "") +
+            "</div>"
+          );
+        }
+
+        /* ---------- Hoje ---------- */
+        const bys = (a, b) =>
+          (a.c.s || "").localeCompare(b.c.s || "") ||
+          String(a.emp.name).localeCompare(String(b.emp.name), "pt-BR");
+        function emptyTeam() {
+          return (
+            '<div class="empty"><h2>Nenhuma funcionária cadastrada</h2><p>Cadastre a equipe com o horário padrão de cada uma. Depois disso a escala, o registro de chegada e os pedidos funcionam sozinhos.</p>' +
+            (mgr()
+              ? '<button class="btn primary" data-act="nav" data-v="equipe">' +
+                ic("plus") +
+                "Cadastrar equipe</button>"
+              : '<p class="hint">Peça para a fiscal ou a gerente cadastrar a equipe.</p>') +
+            "</div>"
+          );
+        }
+        function tiles() {
+          if (!mgr())
+            return (
+              '<div class="tiles t3">' +
+              '<button class="tile" data-act="nav" data-v="escala">' +
+              ic("calendar") +
+              "<span><b>Escala da semana</b><small>Horários de todas</small></span><kbd>E</kbd></button>" +
+              '<button class="tile" data-act="nav" data-v="pedidos">' +
+              ic("brief") +
+              "<span><b>Avisos de folga trabalhada</b><small>Próximos e realizados</small></span><kbd>P</kbd></button>" +
+              '<button class="tile" data-act="nav" data-v="relatorio">' +
+              ic("file") +
+              "<span><b>Relatório</b><small>Mensal e semanal</small></span><kbd>R</kbd></button></div>"
+            );
+          return (
+            '<div class="tiles">' +
+            '<button class="tile primary" data-act="openExtra">' +
+            ic("brief") +
+            "<span><b>Aviso de folga trabalhada</b><small>Registrar e conferir o prazo</small></span><kbd>T</kbd></button>" +
+            '<button class="tile" data-act="openOff">' +
+            ic("sun") +
+            "<span><b>Registrar folga</b><small>Dia e horário que conta</small></span><kbd>F</kbd></button>" +
+            '<button class="tile" data-act="nav" data-v="escala">' +
+            ic("calendar") +
+            "<span><b>Escala da semana</b><small>Editar horários</small></span><kbd>E</kbd></button>" +
+            '<button class="tile" data-act="nav" data-v="relatorio">' +
+            ic("file") +
+            "<span><b>Relatório</b><small>Mensal e semanal</small></span><kbd>R</kbd></button></div>"
+          );
+        }
+        function rowHTML(r, kind) {
+          const emp = r.emp,
+            c = r.c,
+            st = arrivalState(c, true, nowMin(), +S.cfg.tol || 0);
+          const can = canEditEmp(emp.id);
+          const meta =
+            (c.s && c.e ? c.s + "–" + c.e : "Sem horário") +
+            (emp.role ? " · " + emp.role : "");
+          let end = "";
+          if (kind === "wait") {
+            if (st.k === "late")
+              end += '<span class="chip c">Atrasada ' + st.late + " min</span>";
+            if (can)
+              end +=
+                '<button class="btn sm primary" data-act="arrive" data-id="' +
+                esc(emp.id) +
+                '">' +
+                ic("login") +
+                "Chegou</button>";
+          } else if (kind === "in") {
+            end += '<span class="chip g">Chegou ' + esc(c.arrival) + "</span>";
+            if (st.delta > (+S.cfg.tol || 0))
+              end += '<span class="chip w">+' + st.delta + " min</span>";
+          } else if (kind === "off") {
+            end +=
+              c.s && c.e
+                ? '<span class="chip">Conta ' +
+                  esc(c.s) +
+                  "–" +
+                  esc(c.e) +
+                  "</span>"
+                : "";
+          }
+          const x =
+            c.type === "extra"
+              ? ' <span class="chip k">Folga trabalhada</span>'
+              : "";
+          const who =
+            "<span>" +
+            avatar(emp.name) +
+            "</span><span><b>" +
+            esc(emp.name) +
+            x +
+            "</b><small>" +
+            (kind === "off"
+              ? esc(emp.role || "") +
+                (emp.role ? " · " : "") +
+                turnoLabel(emp.turno)
+              : esc(meta)) +
+            "</small></span>";
+          return (
+            '<div class="item">' +
+            (can
+              ? '<button class="who" data-act="openCell" data-emp="' +
+                esc(emp.id) +
+                '" data-date="' +
+                today() +
+                '">' +
+                who +
+                "</button>"
+              : '<div class="who">' + who + "</div>") +
+            '<div class="end">' +
+            end +
+            "</div></div>"
+          );
+        }
+        function col(title, count, inner, empty) {
+          return (
+            '<section class="col"><div class="col-h"><h3>' +
+            title +
+            '</h3><span class="chip g">' +
+            count +
+            "</span></div>" +
+            (inner || '<p class="empty-col">' + empty + "</p>") +
+            "</section>"
+          );
+        }
+        function vHoje() {
+          const t = today(),
+            E = emps();
+          if (!E.length) return top("Hoje", fmtLong(t)) + emptyTeam();
+          const rows = E.map((emp) => ({ emp: emp, c: cellFor(emp, t) }));
+          const sched2 = rows.filter((r) => r.c.type !== "off");
+          const wait = sched2.filter((r) => !r.c.arrival).sort(bys);
+          const inn = sched2
+            .filter((r) => r.c.arrival)
+            .sort((a, b) => a.c.arrival.localeCompare(b.c.arrival));
+          const off = rows.filter((r) => r.c.type === "off"),
+            extras = rows.filter((r) => r.c.type === "extra");
+          const up = [...S.reqs.values()]
+            .filter((r) => r.status === "approved" && r.date >= t)
+            .sort(byReq)
+            .slice(0, 8);
+          const pct = sched2.length
+            ? Math.round((inn.length / sched2.length) * 100)
+            : 0;
+          const man = sched2.filter((r) => r.emp.turno !== "tarde").length;
+          const offT = off.filter((r) => r.c.s && r.c.e).length;
+          const sum =
+            '<div class="sum">' +
+            '<div class="sumcard c-ink"><span class="l">Escaladas hoje</span><span class="n tnum">' +
+            sched2.length +
+            '</span><span class="s">' +
+            man +
+            " manhã · " +
+            (sched2.length - man) +
+            ' tarde</span><i class="bar" style="--p:100%"></i></div>' +
+            '<div class="sumcard c-green"><span class="l">Já chegaram</span><span class="n tnum">' +
+            inn.length +
+            " de " +
+            sched2.length +
+            '</span><span class="s">' +
+            (wait.length
+              ? wait.length + " ainda a chegar"
+              : "Todas presentes") +
+            '</span><i class="bar" style="--p:' +
+            pct +
+            '%"></i></div>' +
+            '<div class="sumcard c-soft"><span class="l">Folgas</span><span class="n tnum">' +
+            off.length +
+            '</span><span class="s">' +
+            offT +
+            ' com horário registrado</span><i class="bar" style="--p:' +
+            (rows.length ? Math.round((off.length / rows.length) * 100) : 0) +
+            '%"></i></div>' +
+            '<div class="sumcard c-line"><span class="l">Folga trabalhada hoje</span><span class="n tnum">' +
+            extras.length +
+            '</span><span class="s">' +
+            (up.length
+              ? up.length +
+                (up.length > 1 ? " avisos à frente" : " aviso à frente")
+              : "Nenhum aviso à frente") +
+            '</span><i class="bar" style="--p:' +
+            (sched2.length
+              ? Math.round((extras.length / sched2.length) * 100)
+              : 0) +
+            '%"></i></div></div>';
+          const board =
+            '<div class="board">' +
+            col(
+              "A chegar",
+              wait.length,
+              wait.map((r) => rowHTML(r, "wait")).join(""),
+              "Todas já chegaram."
+            ) +
+            col(
+              "Presentes",
+              inn.length,
+              inn.map((r) => rowHTML(r, "in")).join(""),
+              "Ninguém registrou chegada ainda."
+            ) +
+            col(
+              "Folga",
+              off.length,
+              off.map((r) => rowHTML(r, "off")).join(""),
+              "Ninguém de folga hoje."
+            ) +
+            col(
+              "Próximas folgas trabalhadas",
+              up.length,
+              up.map((r) => reqItem(r)).join(""),
+              "Nenhum aviso registrado."
+            ) +
+            "</div>";
+          return (
+            top(
+              "Hoje",
+              fmtLong(t) + ' · <span class="tnum">' + nowHM() + "</span>"
+            ) +
+            tiles() +
+            sum +
+            board
+          );
+        }
+
+        /* ---------- pedidos ---------- */
+        function reqItem(r) {
+          const name = nameOf(r.emp);
+          const chip = r.onTime
+            ? '<span class="chip g">No prazo</span>'
+            : '<span class="chip w">Fora do prazo</span>';
+          const st =
+            r.status === "declined"
+              ? '<span class="chip">Cancelado</span>'
+              : "";
+          let act = "";
+          if (mgr()) {
+            if (r.status === "approved")
+              act =
+                '<button class="btn sm ghost" data-act="decide" data-id="' +
+                esc(r.id) +
+                '" data-s="declined">Cancelar aviso</button>';
+            else if (r.status === "declined")
+              act =
+                '<button class="btn sm ghost" data-act="decide" data-id="' +
+                esc(r.id) +
+                '" data-s="approved">Restaurar</button>';
+            else
+              act =
+                '<button class="btn sm primary" data-act="decide" data-id="' +
+                esc(r.id) +
+                '" data-s="approved">' +
+                ic("check") +
+                'Aprovar</button><button class="btn sm ghost" data-act="decide" data-id="' +
+                esc(r.id) +
+                '" data-s="declined">Recusar</button>';
+          }
+          return (
+            '<article class="req"><div class="req-h">' +
+            avatar(name) +
+            "<div><b>" +
+            esc(name) +
+            '</b><small class="tnum">' +
+            fmtShort(r.date) +
+            " · " +
+            esc(r.s) +
+            "–" +
+            esc(r.e) +
+            "</small></div>" +
+            st +
+            chip +
+            "</div>" +
+            '<p class="req-m">Avisou em ' +
+            fmtShort(r.noticeDate || r.date) +
+            ". Prazo do aviso: " +
+            fmtShort(r.deadline) +
+            ".</p>" +
+            (r.note ? '<p class="req-n">' + esc(r.note) + "</p>" : "") +
+            '<div class="req-a">' +
+            act +
+            "</div></article>"
+          );
+        }
+        function vPedidos() {
+          const t = today(),
+            back = addDays(t, -30),
+            all = [...S.reqs.values()];
+          const next = all
+            .filter((r) => r.status === "approved" && r.date >= t)
+            .sort(byReq);
+          const done = all
+            .filter(
+              (r) => r.status === "approved" && r.date < t && r.date >= back
+            )
+            .sort((a, b) => byReq(b, a));
+          const canc = all
+            .filter((r) => r.status === "declined" && r.date >= back)
+            .sort(byReq);
+          const days = S.cfg.biz
+            .slice()
+            .sort()
+            .map((d) => DOW[d])
+            .join(", ");
+          return (
+            top(
+              "Avisos de folga trabalhada",
+              mgr()
+                ? "Registre quando uma funcionária avisar que vai trabalhar na folga. O dia entra na escala sozinho."
+                : "Avisos registrados pela fiscal.",
+              mgr()
+                ? '<button class="btn primary" data-act="openExtra">' +
+                    ic("plus") +
+                    "Registrar aviso<kbd>T</kbd></button>"
+                : ""
+            ) +
+            '<div class="rule">' +
+            ic("clock") +
+            "<div><b>Aviso prévio de 1 dia útil.</b><br><span>O aviso precisa ser dado até o último dia útil antes da folga trabalhada. Dias úteis: " +
+            esc(days) +
+            ". Aviso dado depois disso fica marcado como fora do prazo e vai para o relatório da gerente.</span></div></div>" +
+            '<div class="board three">' +
+            col(
+              "Próximos",
+              next.length,
+              next.map((r) => reqItem(r)).join(""),
+              "Nenhum aviso à frente."
+            ) +
+            col(
+              "Realizados",
+              done.length,
+              done.map((r) => reqItem(r)).join(""),
+              "Nada nos últimos 30 dias."
+            ) +
+            col(
+              "Cancelados",
+              canc.length,
+              canc.map((r) => reqItem(r)).join(""),
+              "Nenhum cancelamento nos últimos 30 dias."
+            ) +
+            "</div>"
+          );
+        }
+
+        /* ---------- escala ---------- */
+        function cellBtn(emp, d) {
+          const c = cellFor(emp, d),
+            can = canEditEmp(emp.id);
+          let cls,
+            main,
+            sub = "";
+          if (c.type === "work") {
+            cls = "work";
+            main = c.s + "–" + c.e;
+            sub = c.arrival ? "Chegou " + c.arrival : c.note || "";
+          } else if (c.type === "extra") {
+            cls = "extra";
+            main = c.s + "–" + c.e;
+            sub = "Folga trabalhada" + (c.arrival ? " · " + c.arrival : "");
+          } else {
+            cls = "off";
+            main = "Folga";
+            sub = c.s && c.e ? "conta " + c.s + "–" + c.e : "";
+          }
+          const inner =
+            "<b>" +
+            esc(main) +
+            "</b>" +
+            (sub ? "<small>" + esc(sub) + "</small>" : "") +
+            (c.src === "entry"
+              ? '<i class="dot" title="Ajustado nesta data"></i>'
+              : "");
+          return can
+            ? '<button class="cell ' +
+                cls +
+                '" data-act="openCell" data-emp="' +
+                esc(emp.id) +
+                '" data-date="' +
+                d +
+                '" aria-label="' +
+                esc(emp.name + ", " + fmtShort(d) + ", " + main) +
+                '">' +
+                inner +
+                "</button>"
+            : '<div class="cell ' + cls + '">' + inner + "</div>";
+        }
+        function vEscala() {
+          const t = today(),
+            E = emps(),
+            wk = mondayOf(S.day),
+            days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(wk, i));
+          const nav =
+            '<div class="seg" role="group" aria-label="Visão"><button class="' +
+            (S.mode === "semana" ? "on" : "") +
+            '" data-act="mode" data-m="semana">Semana</button><button class="' +
+            (S.mode === "dia" ? "on" : "") +
+            '" data-act="mode" data-m="dia">Dia</button></div>' +
+            '<button class="iconbtn" data-act="prev" aria-label="Anterior">' +
+            ic("left") +
+            '</button><button class="iconbtn" data-act="next" aria-label="Próximo">' +
+            ic("right") +
+            '</button><button class="btn ghost" data-act="today">Hoje</button>';
+          const head = top(
+            "Escala",
+            S.mode === "semana" ? fmtWeek(wk) : fmtLong(S.day),
+            nav
+          );
+          if (!E.length) return head + emptyTeam();
+          const legend =
+            '<div class="legend"><span><i class="lg-w"></i>Trabalho</span><span><i class="lg-o"></i>Folga</span><span><i class="lg-x"></i>Folga trabalhada</span>' +
+            (mgr()
+              ? "<span>Toque em um horário para editar. O ponto marca data ajustada.</span>"
+              : "") +
+            "</div>";
+          if (S.mode === "semana") {
+            return (
+              head +
+              '<div class="tablewrap"><table class="grid"><thead><tr><th class="sticky">Equipe</th>' +
+              days
+                .map(
+                  (d) =>
+                    '<th class="' +
+                    (d === t ? "today" : "") +
+                    '"><span class="dw">' +
+                    DOW[wday(d)] +
+                    '</span><span class="dn tnum">' +
+                    d.slice(8) +
+                    "</span></th>"
+                )
+                .join("") +
+              "</tr></thead><tbody>" +
+              E.map(
+                (emp) =>
+                  '<tr><th class="sticky name" scope="row"><div class="nm">' +
+                  avatar(emp.name) +
+                  "<span><b>" +
+                  esc(emp.name) +
+                  "</b><small>" +
+                  esc(emp.role || "") +
+                  (emp.role ? " · " : "") +
+                  turnoLabel(emp.turno) +
+                  "</small></span></div></th>" +
+                  days
+                    .map(
+                      (d) =>
+                        '<td class="' +
+                        (d === t ? "today" : "") +
+                        '">' +
+                        cellBtn(emp, d) +
+                        "</td>"
+                    )
+                    .join("") +
+                  "</tr>"
+              ).join("") +
+              "</tbody></table></div>" +
+              legend
+            );
+          }
+          const o = toMin(S.cfg.open),
+            cl = toMin(S.cfg.close),
+            span = Math.max(1, cl - o),
+            pos = (m) =>
+              Math.max(0, Math.min(100, ((m - o) / span) * 100)).toFixed(2) +
+              "%";
+          let ticks = "";
+          for (let h = Math.ceil(o / 60); h * 60 <= cl; h += 2)
+            ticks +=
+              '<span style="left:' + pos(h * 60) + '">' + pad(h) + "h</span>";
+          const chips =
+            '<div class="daychips" role="group" aria-label="Dia da semana">' +
+            days
+              .map(
+                (d) =>
+                  '<button class="' +
+                  (d === S.day ? "on" : "") +
+                  '" data-act="setDay" data-d="' +
+                  d +
+                  '"><small>' +
+                  DOW[wday(d)] +
+                  '</small><b class="tnum">' +
+                  d.slice(8) +
+                  "</b></button>"
+              )
+              .join("") +
+            "</div>";
+          const rows = E.map((emp) => {
+            const c = cellFor(emp, S.day),
+              can = canEditEmp(emp.id);
+            let bar, txt;
+            if (c.type === "off") {
+              bar = '<div class="tl off"></div>';
+              txt = "Folga" + (c.s && c.e ? " · conta " + c.s + "–" + c.e : "");
+            } else {
+              const a = toMin(c.s),
+                b = toMin(c.e);
+              bar =
+                '<div class="tl"><i class="' +
+                (c.type === "extra" ? "x" : "") +
+                '" style="left:' +
+                pos(a) +
+                ";width:calc(" +
+                pos(b) +
+                " - " +
+                pos(a) +
+                ')"></i>' +
+                (c.arrival
+                  ? '<u style="left:' +
+                    pos(toMin(c.arrival)) +
+                    '" title="Chegou ' +
+                    esc(c.arrival) +
+                    '"></u>'
+                  : "") +
+                "</div>";
+              txt =
+                c.s +
+                "–" +
+                c.e +
+                (c.type === "extra" ? " · folga trabalhada" : "") +
+                (c.arrival ? " · chegou " + c.arrival : "");
+            }
+            const nm =
+              '<div class="nm">' +
+              avatar(emp.name) +
+              "<span><b>" +
+              esc(emp.name) +
+              '</b><small class="tnum">' +
+              esc(txt) +
+              "</small></span></div>";
+            return can
+              ? '<button class="dayrow" data-act="openCell" data-emp="' +
+                  esc(emp.id) +
+                  '" data-date="' +
+                  S.day +
+                  '">' +
+                  nm +
+                  bar +
+                  "</button>"
+              : '<div class="dayrow">' + nm + bar + "</div>";
+          }).join("");
+          return (
+            head +
+            chips +
+            '<div class="axis" aria-hidden="true">' +
+            ticks +
+            '</div><div class="tablewrap" style="overflow:hidden">' +
+            rows +
+            "</div>" +
+            legend
+          );
+        }
+
+        /* ---------- equipe ---------- */
+        function vEquipe() {
+          const all = [...S.emps.values()].sort(cmpEmp),
+            on = all.filter((e) => e.active !== false),
+            off = all.filter((e) => e.active === false);
+          const card = (e) =>
+            '<div class="mem"><div class="nm">' +
+            avatar(e.name) +
+            "<span><b>" +
+            esc(e.name) +
+            "</b><small>" +
+            esc(e.role || "Sem setor") +
+            " · " +
+            turnoLabel(e.turno) +
+            "</small></span></div>" +
+            '<div class="pat">' +
+            ORDER.map((d) => {
+              const p = e.pattern && e.pattern[d];
+              return p && p.s
+                ? "<div><small>" +
+                    DOW[d] +
+                    "</small>" +
+                    esc(p.s) +
+                    "–" +
+                    esc(p.e) +
+                    "</div>"
+                : '<div class="o"><small>' + DOW[d] + "</small>Folga</div>";
+            }).join("") +
+            "</div>" +
+            (e.active === false
+              ? '<button class="btn sm ghost" data-act="restoreEmp" data-id="' +
+                esc(e.id) +
+                '">Reativar</button>'
+              : '<button class="btn sm ghost" data-act="openEmp" data-id="' +
+                esc(e.id) +
+                '">' +
+                ic("edit") +
+                "Editar</button>") +
+            "</div>";
+          return (
+            top(
+              "Equipe",
+              "Horário padrão de cada semana. Dá para ajustar qualquer dia na tela Escala.",
+              '<button class="btn primary" data-act="openEmp" data-id="">' +
+                ic("plus") +
+                "Adicionar funcionária</button>"
+            ) +
+            (on.length
+              ? '<div class="team">' + on.map(card).join("") + "</div>"
+              : emptyTeam()) +
+            (off.length
+              ? '<h3 style="margin:28px 0 12px;font:700 16px var(--font-d)">Arquivadas</h3><div class="team">' +
+                off.map(card).join("") +
+                "</div>"
+              : "")
+          );
+        }
+
+        /* ---------- ajustes ---------- */
+        function vAjustes() {
+          const c = S.cfg;
+          return (
+            top("Ajustes", "Horário da loja e regras do aviso prévio") +
+            '<form class="cfg" id="cfgForm" data-form="cfg" novalidate><div class="err" hidden></div>' +
+            '<div class="field"><label for="fName">Nome da loja</label><input id="fName" name="name" value="' +
+            esc(c.name) +
+            '" maxlength="40"></div>' +
+            '<div class="row2"><div class="field"><label for="fOpen">Abertura</label><input id="fOpen" type="time" name="open" value="' +
+            esc(c.open) +
+            '"></div>' +
+            '<div class="field"><label for="fClose">Fechamento</label><input id="fClose" type="time" name="close" value="' +
+            esc(c.close) +
+            '"></div></div>' +
+            '<div class="field"><label for="fTol">Tolerância de atraso (minutos)</label><input id="fTol" type="number" name="tol" min="0" max="120" value="' +
+            esc(c.tol) +
+            '"><span class="hint">Depois disso, quem não registrou chegada aparece como atrasada.</span></div>' +
+            '<div class="field"><span class="lab">Dias úteis</span><div class="opts">' +
+            ORDER.map(
+              (d) =>
+                '<label class="opt"><input type="checkbox" name="biz" value="' +
+                d +
+                '"' +
+                (c.biz.indexOf(d) >= 0 ? " checked" : "") +
+                ">" +
+                DOW[d] +
+                "</label>"
+            ).join("") +
+            '</div><span class="hint">O aviso prévio de folga trabalhada conta nesses dias.</span></div>' +
+            '<div class="row2"><div class="field"><label for="fFis">Nome da fiscal</label><input id="fFis" name="fiscal" value="' +
+            esc(c.fiscal) +
+            '" maxlength="60"></div>' +
+            '<div class="field"><label for="fGer">Nome da gerente</label><input id="fGer" name="gerente" value="' +
+            esc(c.gerente) +
+            '" maxlength="60"></div></div>' +
+            '<div class="field"><label for="fWa">WhatsApp da gerente</label><input id="fWa" name="gerenteWa" type="tel" inputmode="tel" placeholder="(11) 91234-5678" value="' +
+            esc(fmtPhone(c.gerenteWa)) +
+            '" maxlength="20"><span class="hint">Com DDD. É para esse número que o WhatsApp abre ao enviar o relatório.</span></div>' +
+            '<button class="btn primary" type="submit">Salvar ajustes</button></form>'
+          );
+        }
+
+        /* ---------- relatório ---------- */
+        function repRange() {
+          if (S.rep === "mes") {
+            const a = monthStart(S.day),
+              d = parse(a),
+              m = MONF[d.getMonth()];
+            return {
+              a: a,
+              b: monthEnd(a),
+              key: "m-" + a.slice(0, 7),
+              label:
+                m.charAt(0).toUpperCase() +
+                m.slice(1) +
+                " de " +
+                d.getFullYear(),
+              nome: "mensal",
+            };
+          }
+          const a = mondayOf(S.day);
+          return {
+            a: a,
+            b: addDays(a, 6),
+            key: "w-" + a,
+            label: fmtWeek(a),
+            nome: "semanal",
+          };
+        }
+        function buildReport(rg) {
+          const set = new Set();
+          for (let d = rg.a; d <= rg.b; d = addDays(d, 1)) set.add(d);
+          const ent = [...S.entries.values()].filter((e) => set.has(e.date)),
+            tol = +S.cfg.tol || 0;
+          const by = (a, b) =>
+            a.date.localeCompare(b.date) ||
+            nameOf(a.emp).localeCompare(nameOf(b.emp), "pt-BR");
+          const extras = ent
+            .filter((e) => e.type === "extra")
+            .sort(by)
+            .map((e) =>
+              Object.assign({}, e, {
+                req: e.reqId ? S.reqs.get(e.reqId) : null,
+              })
+            );
+          return {
+            rg: rg,
+            folgas: ent.filter((e) => e.type === "off").sort(by),
+            extras: extras,
+            fora: extras.filter((e) => e.req && !e.req.onTime),
+            atrasos: ent
+              .filter(
+                (e) =>
+                  e.arrival &&
+                  e.s &&
+                  (e.type === "work" || e.type === "extra") &&
+                  toMin(e.arrival) - toMin(e.s) > tol
+              )
+              .sort(by),
+          };
+        }
+        function empRole(id) {
+          const e = S.emps.get(id);
+          return e && e.role ? e.role : "";
+        }
+        function vRelatorio() {
+          const rg = repRange(),
+            rep = buildReport(rg),
+            fw = S.reports.get(rg.key),
+            mes = S.rep === "mes";
+          const nav =
+            '<div class="seg" role="group" aria-label="Período"><button class="' +
+            (mes ? "on" : "") +
+            '" data-act="rep" data-m="mes">Mês</button><button class="' +
+            (mes ? "" : "on") +
+            '" data-act="rep" data-m="semana">Semana</button></div>' +
+            '<button class="iconbtn" data-act="prev" aria-label="Período anterior">' +
+            ic("left") +
+            '</button><button class="iconbtn" data-act="next" aria-label="Próximo período">' +
+            ic("right") +
+            '</button><button class="btn ghost" data-act="today">' +
+            (mes ? "Este mês" : "Esta semana") +
+            "</button>";
+          const who = fw && fw.byId ? S.names[fw.byId] || "" : "";
+          const fwTxt = fw
+            ? '<span class="chip g">' +
+              ic("check") +
+              "Encaminhado em " +
+              esc(fmtStamp(fw.forwardedAt)) +
+              (who ? " por " + esc(who) : "") +
+              "</span>"
+            : '<span class="chip w">Ainda não encaminhado à gerente</span>';
+          const status =
+            '<div class="status"><div>' +
+            fwTxt +
+            "</div><div>" +
+            (mgr()
+              ? '<button class="btn primary" data-act="send">' +
+                ic("send") +
+                (fw ? "Enviar de novo" : "Enviar à gerente") +
+                "</button>"
+              : "") +
+            (S.dl
+              ? '<button class="btn ghost" data-act="pdf">' +
+                ic("down") +
+                "Baixar PDF</button>"
+              : "") +
+            '<button class="btn ghost" data-act="copyRep">' +
+            ic("copy") +
+            "Copiar texto</button>" +
+            (S.dl
+              ? '<button class="btn ghost" data-act="csvRep">' +
+                ic("down") +
+                "Planilha para o RH</button>"
+              : "") +
+            "</div></div>";
+          const kp = (n, l) =>
+            '<div class="kpi"><div class="n tnum">' +
+            n +
+            '</div><div class="l">' +
+            l +
+            "</div></div>";
+          const kpis =
+            '<div class="kpis">' +
+            kp(rep.folgas.length, "Folgas registradas") +
+            kp(rep.extras.length, "Folgas trabalhadas") +
+            kp(rep.fora.length, "Avisos fora do prazo") +
+            kp(rep.atrasos.length, "Atrasos") +
+            "</div>";
+          const tbl = (h, rows, none) =>
+            '<div class="tablewrap"><table class="rt"><thead><tr>' +
+            h.map((x) => "<th>" + x + "</th>").join("") +
+            "</tr></thead><tbody>" +
+            (rows ||
+              '<tr><td class="none" colspan="' +
+                h.length +
+                '">' +
+                none +
+                "</td></tr>") +
+            "</tbody></table></div>";
+          const cnt = (a, id) => a.filter((e) => e.emp === id).length;
+          const t0 = tbl(
+            ["Funcionária", "Folgas", "Folgas trabalhadas", "Atrasos"],
+            emps()
+              .map(
+                (e) =>
+                  "<tr><td>" +
+                  esc(e.name) +
+                  "</td><td>" +
+                  cnt(rep.folgas, e.id) +
+                  "</td><td>" +
+                  cnt(rep.extras, e.id) +
+                  "</td><td>" +
+                  cnt(rep.atrasos, e.id) +
+                  "</td></tr>"
+              )
+              .join(""),
+            "Nenhuma funcionária cadastrada."
+          );
+          const t1 = tbl(
+            ["Funcionária", "Dia", "Horário que conta", "Observação"],
+            rep.folgas
+              .map(
+                (e) =>
+                  "<tr><td>" +
+                  esc(nameOf(e.emp)) +
+                  "</td><td>" +
+                  fmtShort(e.date) +
+                  "</td><td>" +
+                  (e.s && e.e
+                    ? esc(e.s) + "–" + esc(e.e)
+                    : '<span class="none">Sem horário</span>') +
+                  "</td><td>" +
+                  esc(e.note || "") +
+                  "</td></tr>"
+              )
+              .join(""),
+            "Nenhuma folga registrada neste período."
+          );
+          const t2 = tbl(
+            ["Funcionária", "Dia", "Horário", "Avisou em", "Prazo"],
+            rep.extras
+              .map(
+                (e) =>
+                  "<tr><td>" +
+                  esc(nameOf(e.emp)) +
+                  "</td><td>" +
+                  fmtShort(e.date) +
+                  "</td><td>" +
+                  esc(e.s) +
+                  "–" +
+                  esc(e.e) +
+                  "</td><td>" +
+                  (e.req
+                    ? fmtShort(e.req.noticeDate || e.req.date)
+                    : '<span class="none">Lançado direto</span>') +
+                  "</td><td>" +
+                  (e.req
+                    ? e.req.onTime
+                      ? '<span class="chip g">No prazo</span>'
+                      : '<span class="chip w">Fora do prazo</span>'
+                    : "") +
+                  "</td></tr>"
+              )
+              .join(""),
+            "Nenhuma folga trabalhada neste período."
+          );
+          const t3 = tbl(
+            ["Funcionária", "Dia", "Previsto", "Chegou", "Atraso"],
+            rep.atrasos
+              .map(
+                (e) =>
+                  "<tr><td>" +
+                  esc(nameOf(e.emp)) +
+                  "</td><td>" +
+                  fmtShort(e.date) +
+                  "</td><td>" +
+                  esc(e.s) +
+                  "</td><td>" +
+                  esc(e.arrival) +
+                  '</td><td><span class="chip w">+' +
+                  (toMin(e.arrival) - toMin(e.s)) +
+                  " min</span></td></tr>"
+              )
+              .join(""),
+            "Nenhum atraso neste período."
+          );
+          return (
+            top("Relatório " + rg.nome, esc(rg.label), nav) +
+            status +
+            kpis +
+            '<section class="rsec"><h3>Resumo por funcionária</h3>' +
+            t0 +
+            "</section>" +
+            '<section class="rsec"><h3>Folgas registradas</h3>' +
+            t1 +
+            "</section>" +
+            '<section class="rsec"><h3>Folgas trabalhadas</h3>' +
+            t2 +
+            "</section>" +
+            '<section class="rsec"><h3>Atrasos</h3>' +
+            t3 +
+            "</section>"
+          );
+        }
+        function reportText(rep, short) {
+          const L = [],
+            H = S.cfg,
+            rg = rep.rg;
+          L.push(
+            "RELATÓRIO " + rg.nome.toUpperCase() + " DE ESCALA | " + rg.label
+          );
+          L.push(
+            (H.name || "") +
+              (H.fiscal || H.gerente
+                ? " | Fiscal: " +
+                  (H.fiscal || "-") +
+                  " | Gerente: " +
+                  (H.gerente || "-")
+                : "")
+          );
+          L.push("");
+          L.push(
+            "RESUMO: " +
+              rep.folgas.length +
+              " folgas, " +
+              rep.extras.length +
+              " folgas trabalhadas (" +
+              rep.fora.length +
+              " fora do prazo), " +
+              rep.atrasos.length +
+              " atrasos"
+          );
+          const cnt = (a, id) => a.filter((e) => e.emp === id).length;
+          emps().forEach((e) =>
+            L.push(
+              "- " +
+                e.name +
+                ": " +
+                cnt(rep.folgas, e.id) +
+                " folga(s), " +
+                cnt(rep.extras, e.id) +
+                " trabalhada(s), " +
+                cnt(rep.atrasos, e.id) +
+                " atraso(s)"
+            )
+          );
+          if (rep.fora.length) {
+            L.push("");
+            L.push("AVISOS FORA DO PRAZO");
+            rep.fora.forEach((e) =>
+              L.push(
+                "- " +
+                  nameOf(e.emp) +
+                  ", " +
+                  fmtShort(e.date) +
+                  ", avisou em " +
+                  fmtShort(e.req.noticeDate || e.date) +
+                  " (prazo " +
+                  fmtShort(e.req.deadline) +
+                  ")"
+              )
+            );
+          }
+          if (short) return L.join("\n");
+          L.push("");
+          L.push("FOLGAS REGISTRADAS (" + rep.folgas.length + ")");
+          rep.folgas.forEach((e) =>
+            L.push(
+              "- " +
+                nameOf(e.emp) +
+                ", " +
+                fmtShort(e.date) +
+                (e.s && e.e ? ", conta " + e.s + " às " + e.e : "") +
+                (e.note ? " (" + e.note + ")" : "")
+            )
+          );
+          if (!rep.folgas.length) L.push("Nenhuma.");
+          L.push("");
+          L.push("FOLGAS TRABALHADAS (" + rep.extras.length + ")");
+          rep.extras.forEach((e) =>
+            L.push(
+              "- " +
+                nameOf(e.emp) +
+                ", " +
+                fmtShort(e.date) +
+                ", " +
+                e.s +
+                " às " +
+                e.e +
+                (e.req
+                  ? e.req.onTime
+                    ? " (aviso no prazo)"
+                    : " (aviso fora do prazo)"
+                  : " (lançado direto)")
+            )
+          );
+          if (!rep.extras.length) L.push("Nenhuma.");
+          L.push("");
+          L.push("ATRASOS (" + rep.atrasos.length + ")");
+          rep.atrasos.forEach((e) =>
+            L.push(
+              "- " +
+                nameOf(e.emp) +
+                ", " +
+                fmtShort(e.date) +
+                ", previsto " +
+                e.s +
+                ", chegou " +
+                e.arrival +
+                " (+" +
+                (toMin(e.arrival) - toMin(e.s)) +
+                " min)"
+            )
+          );
+          if (!rep.atrasos.length) L.push("Nenhum.");
+          return L.join("\n");
+        }
+        function csvCell(v) {
+          let s = String(v == null ? "" : v);
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        function reportCSV(rep) {
+          const R = [
+            [
+              "Tipo",
+              "Funcionária",
+              "Setor",
+              "Data",
+              "Dia",
+              "Início",
+              "Fim",
+              "Avisou em",
+              "Prazo do aviso",
+              "Situação",
+              "Observação",
+            ],
+          ];
+          const add = (t, id, date, s, e, av, pz, sit, obs) =>
+            R.push([
+              t,
+              nameOf(id),
+              empRole(id),
+              fmtBR(date),
+              DOWF[wday(date)],
+              s || "",
+              e || "",
+              av || "",
+              pz || "",
+              sit || "",
+              obs || "",
+            ]);
+          rep.folgas.forEach((e) =>
+            add("Folga", e.emp, e.date, e.s, e.e, "", "", "Registrada", e.note)
+          );
+          rep.extras.forEach((e) =>
+            add(
+              "Folga trabalhada",
+              e.emp,
+              e.date,
+              e.s,
+              e.e,
+              e.req ? fmtBR(e.req.noticeDate || e.req.date) : "",
+              e.req ? fmtBR(e.req.deadline) : "",
+              e.req
+                ? e.req.onTime
+                  ? "No prazo"
+                  : "Fora do prazo"
+                : "Lançado direto",
+              e.note
+            )
+          );
+          rep.atrasos.forEach((e) =>
+            add(
+              "Atraso",
+              e.emp,
+              e.date,
+              e.s,
+              e.arrival,
+              "",
+              "",
+              "Atraso de " + (toMin(e.arrival) - toMin(e.s)) + " min",
+              e.note
+            )
+          );
+          return "﻿" + R.map((r) => r.map(csvCell).join(";")).join("\r\n");
+        }
+        /* ---------- PDF ---------- */
+        const HW = [
+          278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333,
+          278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278,
+          584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278,
+          500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944,
+          667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556,
+          278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500,
+          278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
+        ];
+        const HB = [
+          278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333,
+          278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333,
+          584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278,
+          556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944,
+          667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556,
+          333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556,
+          333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
+        ];
+        function pdfClean(s) {
+          return String(s == null ? "" : s)
+            .replace(/\s+/g, " ")
+            .replace(/[–—]/g, "-")
+            .replace(/[‘’]/g, "'")
+            .replace(/[“”]/g, '"')
+            .replace(/…/g, "...")
+            .replace(/[^\x20-\x7E\xA1-\xFF]/g, "?");
+        }
+        function pdfW(s, size, bold) {
+          const T = bold ? HB : HW;
+          let w = 0;
+          for (const ch of s) {
+            let c = ch.charCodeAt(0);
+            if (c < 32 || c > 126) {
+              const b = ch.normalize("NFD").charCodeAt(0);
+              c = b >= 32 && b <= 126 ? b : 0;
+            }
+            w += c ? T[c - 32] : 556;
+          }
+          return (w * size) / 1000;
+        }
+        function pdfWrap(s, maxW, size, bold) {
+          const words = pdfClean(s).split(" ").filter(Boolean),
+            lines = [];
+          let cur = "";
+          for (const w0 of words) {
+            let w = w0;
+            while (pdfW(w, size, bold) > maxW && w.length > 1) {
+              let i = w.length - 1;
+              while (i > 1 && pdfW(w.slice(0, i), size, bold) > maxW) i--;
+              if (cur) {
+                lines.push(cur);
+                cur = "";
+              }
+              lines.push(w.slice(0, i));
+              w = w.slice(i);
+            }
+            const t = cur ? cur + " " + w : w;
+            if (cur && pdfW(t, size, bold) > maxW) {
+              lines.push(cur);
+              cur = w;
+            } else cur = t;
+          }
+          if (cur || !lines.length) lines.push(cur);
+          return lines;
+        }
+        function makePdf(rep) {
+          const PW = 595.28,
+            PH = 841.89,
+            M = 40,
+            CW = PW - 2 * M,
+            rg = rep.rg;
+          const GREEN = "#11813F",
+            INK = "#0B120D",
+            MUTED = "#55665B",
+            SOFT = "#DDF4E6",
+            LINE = "#DCE6DF",
+            ALT = "#F2F7F3",
+            AMBER = "#74470A",
+            DGREEN = "#0B5A2B";
+          const pages = [];
+          let ops = null,
+            y = 0;
+          const c3 = (h) =>
+            [1, 3, 5]
+              .map((i) => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3))
+              .join(" ");
+          const q = (s) => pdfClean(s).replace(/[\\()]/g, (m) => "\\" + m);
+          const f2 = (n) => n.toFixed(2);
+          const text = (x, ty, s, size, bold, col) => {
+            ops.push(
+              c3(col || INK) +
+                " rg BT /" +
+                (bold ? "F2" : "F1") +
+                " " +
+                size +
+                " Tf " +
+                f2(x) +
+                " " +
+                f2(PH - ty) +
+                " Td (" +
+                q(s) +
+                ") Tj ET"
+            );
+          };
+          const rect = (x, ty, w, h, fill) => {
+            ops.push(
+              c3(fill) +
+                " rg " +
+                f2(x) +
+                " " +
+                f2(PH - ty - h) +
+                " " +
+                f2(w) +
+                " " +
+                f2(h) +
+                " re f"
+            );
+          };
+          const hline = (x, ty, w, col) => {
+            ops.push(
+              c3(col) +
+                " RG 0.6 w " +
+                f2(x) +
+                " " +
+                f2(PH - ty) +
+                " m " +
+                f2(x + w) +
+                " " +
+                f2(PH - ty) +
+                " l S"
+            );
+          };
+          const textAt = (x, w, ty, s, size, bold, col, al) => {
+            const tw = pdfW(pdfClean(s), size, bold);
+            text(
+              al === "r" ? x + w - tw : al === "c" ? x + (w - tw) / 2 : x,
+              ty,
+              s,
+              size,
+              bold,
+              col
+            );
+          };
+          function newPage(first) {
+            ops = [];
+            pages.push(ops);
+            if (first) {
+              rect(0, 0, PW, 8, GREEN);
+              text(M, 46, "Relatório de escala " + rg.nome, 20, true, INK);
+              text(M, 66, rg.label, 13, false, MUTED);
+              text(
+                M,
+                82,
+                [
+                  S.cfg.name,
+                  S.cfg.fiscal ? "Fiscal: " + S.cfg.fiscal : "",
+                  S.cfg.gerente ? "Gerente: " + S.cfg.gerente : "",
+                ]
+                  .filter(Boolean)
+                  .join("   |   "),
+                9,
+                false,
+                MUTED
+              );
+              y = 100;
+            } else {
+              rect(0, 0, PW, 4, GREEN);
+              text(
+                M,
+                28,
+                "Relatório de escala " + rg.nome + "  |  " + rg.label,
+                9,
+                false,
+                MUTED
+              );
+              hline(M, 36, CW, LINE);
+              y = 52;
+            }
+          }
+          function kpis() {
+            const k = [
+              [rep.folgas.length, "Folgas registradas"],
+              [rep.extras.length, "Folgas trabalhadas"],
+              [rep.fora.length, "Avisos fora do prazo"],
+              [rep.atrasos.length, "Atrasos"],
+            ];
+            const gap = 10,
+              bw = (CW - 3 * gap) / 4,
+              bh = 54;
+            k.forEach((it, i) => {
+              const x = M + i * (bw + gap);
+              rect(x, y, bw, bh, SOFT);
+              text(x + 12, y + 30, String(it[0]), 22, true, DGREEN);
+              text(x + 12, y + 45, it[1], 8.5, false, MUTED);
+            });
+            y += bh + 24;
+          }
+          function section(t) {
+            if (y + 60 > PH - 52) newPage(false);
+            text(M, y + 10, t, 12, true, INK);
+            hline(M, y + 16, CW, GREEN);
+            y += 28;
+          }
+          function table(cols, rows, none) {
+            const pad2 = 6,
+              lh = 11,
+              fs = 9;
+            const head = () => {
+              rect(M, y, CW, 20, GREEN);
+              let x = M;
+              cols.forEach((c) => {
+                textAt(
+                  x + pad2,
+                  c.w - 2 * pad2,
+                  y + 13.5,
+                  c.h,
+                  8.5,
+                  true,
+                  "#FFFFFF",
+                  c.a
+                );
+                x += c.w;
+              });
+              y += 20;
+            };
+            if (y + 50 > PH - 52) newPage(false);
+            head();
+            if (!rows.length) {
+              text(M + pad2, y + 16, none, fs, false, MUTED);
+              hline(M, y + 24, CW, LINE);
+              y += 24;
+              return;
+            }
+            rows.forEach((r, ri) => {
+              const cells = r.map((c, i) => {
+                const o = c && typeof c === "object" ? c : { t: c };
+                return {
+                  o: o,
+                  lines: pdfWrap(o.t, cols[i].w - 2 * pad2, fs, !!o.b),
+                };
+              });
+              const n = Math.max.apply(
+                  null,
+                  cells.map((c) => c.lines.length)
+                ),
+                h = n * lh + 9;
+              if (y + h > PH - 52) {
+                newPage(false);
+                head();
+              }
+              if (ri % 2) rect(M, y, CW, h, ALT);
+              let x = M;
+              cells.forEach((c, i) => {
+                c.lines.forEach((ln, li) =>
+                  textAt(
+                    x + pad2,
+                    cols[i].w - 2 * pad2,
+                    y + 7 + fs * 0.8 + li * lh,
+                    ln,
+                    fs,
+                    !!c.o.b,
+                    c.o.c,
+                    cols[i].a
+                  )
+                );
+                x += cols[i].w;
+              });
+              hline(M, y + h, CW, LINE);
+              y += h;
+            });
+          }
+          const cnt = (a, id) => a.filter((e) => e.emp === id).length;
+          newPage(true);
+          kpis();
+          section("Resumo por funcionária");
+          table(
+            [
+              { h: "Funcionária", w: 215 },
+              { h: "Folgas", w: 90, a: "c" },
+              { h: "Folgas trabalhadas", w: 110, a: "c" },
+              { h: "Atrasos", w: 100, a: "c" },
+            ],
+            emps().map((e) => [
+              e.name,
+              String(cnt(rep.folgas, e.id)),
+              String(cnt(rep.extras, e.id)),
+              String(cnt(rep.atrasos, e.id)),
+            ]),
+            "Nenhuma funcionária cadastrada."
+          );
+          y += 18;
+          section("Folgas registradas");
+          table(
+            [
+              { h: "Funcionária", w: 140 },
+              { h: "Dia", w: 80 },
+              { h: "Horário que conta", w: 110 },
+              { h: "Observação", w: 185 },
+            ],
+            rep.folgas.map((e) => [
+              nameOf(e.emp),
+              fmtShort(e.date),
+              e.s && e.e ? e.s + " - " + e.e : "Sem horário",
+              e.note || "",
+            ]),
+            "Nenhuma folga registrada neste período."
+          );
+          y += 18;
+          section("Folgas trabalhadas");
+          table(
+            [
+              { h: "Funcionária", w: 120 },
+              { h: "Dia", w: 65 },
+              { h: "Horário", w: 85 },
+              { h: "Avisou em", w: 70 },
+              { h: "Limite", w: 70 },
+              { h: "Situação", w: 105 },
+            ],
+            rep.extras.map((e) => {
+              const r = e.req;
+              return [
+                nameOf(e.emp),
+                fmtShort(e.date),
+                e.s + " - " + e.e,
+                r ? fmtShort(r.noticeDate || r.date) : "-",
+                r ? fmtShort(r.deadline) : "-",
+                r
+                  ? r.onTime
+                    ? { t: "No prazo", b: true, c: DGREEN }
+                    : { t: "Fora do prazo", b: true, c: AMBER }
+                  : "Lançado direto",
+              ];
+            }),
+            "Nenhuma folga trabalhada neste período."
+          );
+          y += 18;
+          section("Atrasos");
+          table(
+            [
+              { h: "Funcionária", w: 170 },
+              { h: "Dia", w: 90 },
+              { h: "Previsto", w: 85, a: "c" },
+              { h: "Chegou", w: 85, a: "c" },
+              { h: "Atraso", w: 85, a: "c" },
+            ],
+            rep.atrasos.map((e) => [
+              nameOf(e.emp),
+              fmtShort(e.date),
+              e.s,
+              e.arrival,
+              "+" + (toMin(e.arrival) - toMin(e.s)) + " min",
+            ]),
+            "Nenhum atraso neste período."
+          );
+          const now = new Date(),
+            stamp =
+              pad(now.getDate()) +
+              "/" +
+              pad(now.getMonth() + 1) +
+              "/" +
+              now.getFullYear() +
+              " " +
+              pad(now.getHours()) +
+              ":" +
+              pad(now.getMinutes());
+          pages.forEach((p, i) => {
+            ops = p;
+            hline(M, PH - 38, CW, LINE);
+            text(M, PH - 24, "Gerado em " + stamp, 8, false, MUTED);
+            const t = "Página " + (i + 1) + " de " + pages.length;
+            text(
+              PW - M - pdfW(pdfClean(t), 8, false),
+              PH - 24,
+              t,
+              8,
+              false,
+              MUTED
+            );
+          });
+          const objs = [
+            null,
+            "<< /Type /Catalog /Pages 2 0 R >>",
+            null,
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+          ];
+          const kids = [];
+          pages.forEach((p) => {
+            const pn = objs.length,
+              body = p.join("\n");
+            kids.push(pn + " 0 R");
+            objs.push(
+              "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " +
+                f2(PW) +
+                " " +
+                f2(PH) +
+                "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " +
+                (pn + 1) +
+                " 0 R >>"
+            );
+            objs.push(
+              "<< /Length " +
+                body.length +
+                " >>\nstream\n" +
+                body +
+                "\nendstream"
+            );
+          });
+          objs[2] =
+            "<< /Type /Pages /Kids [" +
+            kids.join(" ") +
+            "] /Count " +
+            pages.length +
+            " >>";
+          const dt =
+            "D:" +
+            now.getFullYear() +
+            pad(now.getMonth() + 1) +
+            pad(now.getDate()) +
+            pad(now.getHours()) +
+            pad(now.getMinutes()) +
+            pad(now.getSeconds());
+          objs.push(
+            "<< /Title (" +
+              q("Relatório de escala " + rg.nome + " - " + rg.label) +
+              ") /Producer (Escala da loja) /CreationDate (" +
+              dt +
+              ") >>"
+          );
+          let out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+          const off = [];
+          for (let n = 1; n < objs.length; n++) {
+            off[n] = out.length;
+            out += n + " 0 obj\n" + objs[n] + "\nendobj\n";
+          }
+          const xr = out.length;
+          out += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
+          for (let n = 1; n < objs.length; n++)
+            out += String(off[n]).padStart(10, "0") + " 00000 n \n";
+          out +=
+            "trailer\n<< /Size " +
+            objs.length +
+            " /Root 1 0 R /Info " +
+            (objs.length - 1) +
+            " 0 R >>\nstartxref\n" +
+            xr +
+            "\n%%EOF";
+          const u = new Uint8Array(out.length);
+          for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
+          return u;
+        }
+
+        /* ---------- envio à gerente ---------- */
+        function fmtPhone(v) {
+          const d = String(v || "").replace(/\D/g, "");
+          if (d.length === 11)
+            return (
+              "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7)
+            );
+          if (d.length === 10)
+            return (
+              "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6)
+            );
+          return d;
+        }
+        function waNum() {
+          const d = String(S.cfg.gerenteWa || "").replace(/\D/g, "");
+          return !d ? "" : d.length <= 11 ? "55" + d : d;
+        }
+        const sendText = (rep) =>
+          reportText(rep, true) + "\n\nO PDF completo vai em anexo.";
+        function openSend() {
+          const rg = repRange(),
+            rep = buildReport(rg),
+            text = sendText(rep),
+            fw = S.reports.get(rg.key),
+            num = waNum();
+          const body =
+            '<div class="note g"><b>O WhatsApp não anexa arquivo por link.</b><span>Salve o PDF e anexe na conversa com a gerente.</span></div><div style="height:16px"></div>' +
+            '<div class="field"><span class="lab">1. PDF do relatório ' +
+            rg.nome +
+            "</span>" +
+            (S.dl
+              ? '<button class="btn dark" type="button" data-act="pdf">' +
+                ic("down") +
+                "Salvar PDF</button>"
+              : '<p class="hint">Este aparelho não consegue salvar o PDF aqui. Abra o relatório em um computador.</p>') +
+            "</div>" +
+            '<div class="field"><span class="lab">2. Conversa com a gerente</span>' +
+            '<a class="btn primary" href="' +
+            esc(waManager(text)) +
+            '" target="_blank" rel="noopener" data-act="waSent">' +
+            ic("send") +
+            (num ? "Abrir WhatsApp da gerente" : "Abrir WhatsApp") +
+            "</a>" +
+            (num
+              ? ""
+              : '<span class="hint">Cadastre o número da gerente em Ajustes para abrir direto na conversa dela.</span>') +
+            "</div>" +
+            '<div class="field"><label for="sendMsg">Mensagem que vai junto</label><textarea id="sendMsg" readonly style="min-height:200px">' +
+            esc(text) +
+            "</textarea></div>" +
+            '<p class="hint" id="sendState">' +
+            (fw
+              ? "Marcado como encaminhado em " +
+                esc(fmtStamp(fw.forwardedAt)) +
+                "."
+              : "Ao abrir o WhatsApp, o relatório fica marcado como encaminhado.") +
+            "</p>";
+          openSheet(
+            "Enviar à gerente",
+            esc(rg.label) + " · " + rg.nome,
+            '<div class="sh-b">' + body + "</div>"
+          );
+        }
+        const waLink = (t) => "https://wa.me/?text=" + encodeURIComponent(t);
+        const waManager = (t) =>
+          "https://wa.me/" + waNum() + "?text=" + encodeURIComponent(t);
+
+        /* ---------- painel lateral e avisos ---------- */
+        let lastFocus = null,
+          tt = 0;
+        function openSheet(title, sub, inner) {
+          lastFocus = document.activeElement;
+          $("sheet").innerHTML =
+            '<div class="sh-h"><div><h2 id="sheetTitle">' +
+            title +
+            "</h2>" +
+            (sub ? '<p class="sub">' + sub + "</p>" : "") +
+            '</div><button class="iconbtn" data-act="closeSheet" aria-label="Fechar">' +
+            ic("x") +
+            "</button></div>" +
+            inner;
+          $("sheet").hidden = false;
+          $("scrim").hidden = false;
+          S.sheet = true;
+          const f = $("sheet").querySelector(
+            "input:not([type=hidden]):not([disabled]):not([readonly]),select,textarea"
+          );
+          if (f) setTimeout(() => f.focus({ preventScroll: true }), 40);
+        }
+        function closeSheet() {
+          if (!S.sheet) return;
+          $("sheet").hidden = true;
+          $("scrim").hidden = true;
+          $("sheet").innerHTML = "";
+          S.sheet = false;
+          if (lastFocus && lastFocus.focus && document.contains(lastFocus))
+            try {
+              lastFocus.focus({ preventScroll: true });
+            } catch (e) {}
+        }
+        const formWrap = (name, body, foot, id) =>
+          '<form class="sh-form" data-form="' +
+          name +
+          '"' +
+          (id ? ' id="' + id + '"' : "") +
+          ' novalidate><div class="sh-b"><div class="err" hidden></div>' +
+          body +
+          '</div><div class="sh-f">' +
+          foot +
+          "</div></form>";
+        function showErr(f, msg) {
+          const e = f.querySelector(".err");
+          if (e) {
+            e.textContent = msg;
+            e.hidden = false;
+            e.scrollIntoView({ block: "nearest" });
+          }
+        }
+        function toast(msg, actions) {
+          const t = $("toast");
+          clearTimeout(tt);
+          t.innerHTML = "<span>" + esc(msg) + "</span>" + (actions || "");
+          t.hidden = false;
+          tt = setTimeout(
+            () => {
+              t.hidden = true;
+            },
+            actions ? 9000 : 5000
+          );
+        }
+        async function copyText(txt, done) {
+          try {
+            await navigator.clipboard.writeText(txt);
+            toast(done || "Copiado.");
+          } catch (e) {
+            openSheet(
+              "Copiar texto",
+              "Selecione tudo e copie.",
+              '<div class="sh-b"><div class="field"><textarea id="copyArea" readonly style="min-height:260px">' +
+                esc(txt) +
+                "</textarea></div></div>"
+            );
+            const a = $("copyArea");
+            if (a) {
+              a.focus();
+              a.select();
+            }
+          }
+        }
+        const waAct = (t) =>
+          '<a href="' +
+          waLink(t) +
+          '" target="_blank" rel="noopener">Avisar pelo WhatsApp</a>';
+
+        /* ---------- formulários ---------- */
+        function empOptions(sel) {
+          return emps()
+            .map(
+              (e) =>
+                '<option value="' +
+                esc(e.id) +
+                '"' +
+                (e.id === sel ? " selected" : "") +
+                ">" +
+                esc(e.name) +
+                "</option>"
+            )
+            .join("");
+        }
+        function openCell(empId, date) {
+          const emp = S.emps.get(empId);
+          if (!emp || !mgr()) return;
+          const c = cellFor(emp, date),
+            dh = defHours(emp, date);
+          const types = [
+            ["work", "Trabalho"],
+            ["off", "Folga"],
+          ];
+          if (c.type === "extra") types.push(["extra", "Folga trabalhada"]);
+          const s = c.s || (c.type === "off" ? dh.s : ""),
+            e = c.e || (c.type === "off" ? dh.e : "");
+          const body =
+            '<input type="hidden" name="emp" value="' +
+            esc(empId) +
+            '"><input type="hidden" name="date" value="' +
+            date +
+            '"><input type="hidden" name="req" value="' +
+            esc(c.reqId) +
+            '">' +
+            '<div class="field"><span class="lab">Situação do dia</span><div class="opts">' +
+            types
+              .map(
+                (x) =>
+                  '<label class="opt"><input type="radio" name="type" value="' +
+                  x[0] +
+                  '"' +
+                  (x[0] === c.type ? " checked" : "") +
+                  ">" +
+                  x[1] +
+                  "</label>"
+              )
+              .join("") +
+            "</div></div>" +
+            (c.type === "off"
+              ? '<div class="note"><b>Vai trabalhar neste dia de folga?</b><span>Registre o aviso para conferir o prazo de 1 dia útil.</span><button class="btn sm soft" type="button" data-act="openExtra" data-emp="' +
+                esc(empId) +
+                '" data-date="' +
+                date +
+                '" style="margin-top:8px;align-self:flex-start">Registrar aviso</button></div><div style="height:14px"></div>'
+              : "") +
+            '<div class="row2"><div class="field"><label for="cS" data-l="s">Início</label><input id="cS" type="time" name="s" value="' +
+            esc(s) +
+            '"></div>' +
+            '<div class="field"><label for="cE">Fim</label><input id="cE" type="time" name="e" value="' +
+            esc(e) +
+            '"></div></div>' +
+            '<p class="hint" data-only="off" style="margin:-6px 0 14px">Horário que conta como folga. Quem é da tarde pode entrar mais cedo, ou no horário normal, para contar 100%.</p>' +
+            '<div class="field" data-only="arr"><label for="cA">Chegada registrada</label><input id="cA" type="time" name="arrival" value="' +
+            esc(c.arrival) +
+            '"><span class="hint">Deixe vazio se ainda não chegou.</span></div>' +
+            '<div class="field"><label for="cN">Observação</label><input id="cN" name="note" value="' +
+            esc(c.note) +
+            '" maxlength="120"></div>' +
+            '<p class="hint">Horários da loja: ' +
+            esc(S.cfg.open) +
+            " às " +
+            esc(S.cfg.close) +
+            ".</p>";
+          const foot =
+            '<button class="btn primary" type="submit">Salvar</button>' +
+            '<button class="btn soft" type="button" data-act="saveRepeat" data-only="rep">Salvar e repetir toda ' +
+            DOWF[wday(date)].replace("-feira", "") +
+            "</button>" +
+            (c.src === "entry"
+              ? '<button class="btn ghost" type="button" data-act="clearCell">Voltar ao padrão</button>'
+              : "");
+          openSheet(
+            esc(emp.name),
+            fmtLong(date),
+            formWrap("cell", body, foot, "cellForm")
+          );
+          syncCell($("cellForm"));
+        }
+        function syncCell(f) {
+          if (!f) return;
+          const t = (f.querySelector("input[name=type]:checked") || {}).value;
+          f.querySelectorAll("[data-only=off]").forEach(
+            (x) => (x.hidden = t !== "off")
+          );
+          f.querySelectorAll("[data-only=arr]").forEach(
+            (x) => (x.hidden = t === "off")
+          );
+          f.querySelectorAll("[data-only=rep]").forEach(
+            (x) => (x.hidden = t !== "work")
+          );
+          const l = f.querySelector("[data-l=s]");
+          if (l) l.textContent = t === "off" ? "Conta a partir de" : "Início";
+        }
+        async function saveCell(f, repeat) {
+          const fd = new FormData(f),
+            empId = fd.get("emp"),
+            date = fd.get("date"),
+            type = fd.get("type");
+          const s = (fd.get("s") || "").trim(),
+            e = (fd.get("e") || "").trim(),
+            arr = type === "off" ? "" : fd.get("arrival") || "",
+            note = (fd.get("note") || "").trim();
+          let p = "";
+          if (type !== "off" || s || e)
+            p = timeProblem(s, e, S.cfg.open, S.cfg.close);
+          if (!p && arr && !isTime(arr)) p = "Horário de chegada inválido.";
+          if (p) {
+            showErr(f, p);
+            return;
+          }
+          const emp = S.emps.get(empId);
+          const ok = await W(async () => {
+            await saveEntry(empId, date, {
+              type: type,
+              s: s,
+              e: e,
+              arrival: arr,
+              note: note,
+              reqId: fd.get("req"),
+            });
+            if (repeat && emp) {
+              const n = empDoc(emp);
+              n.pattern = Object.assign({}, n.pattern || {});
+              n.pattern[wday(date)] = { s: s, e: e };
+              await S.db.doc("emps/" + empId).set(n);
+            }
+          });
+          if (ok) {
+            closeSheet();
+            toast(
+              repeat
+                ? "Horário salvo e repetido toda " +
+                    DOWF[wday(date)].replace("-feira", "") +
+                    "."
+                : "Escala atualizada."
+            );
+          }
+        }
+        function openOff() {
+          const t = today(),
+            e0 = emps()[0];
+          if (!e0) {
+            toast("Cadastre a equipe primeiro.");
+            return;
+          }
+          const dh = defHours(e0, t);
+          const body =
+            '<div class="field"><label for="oEmp">Funcionária</label><select id="oEmp" name="emp">' +
+            empOptions(e0.id) +
+            "</select></div>" +
+            '<div class="field"><label for="oDate">Dia da folga</label><input id="oDate" type="date" name="date" value="' +
+            t +
+            '"></div>' +
+            '<div class="row2"><div class="field"><label for="oS">Conta a partir de</label><input id="oS" type="time" name="s" value="' +
+            esc(dh.s) +
+            '"></div><div class="field"><label for="oE">Até</label><input id="oE" type="time" name="e" value="' +
+            esc(dh.e) +
+            '"></div></div>' +
+            '<p class="hint" style="margin:-6px 0 14px">É o horário que sobe para o RH. Quem é da tarde pode entrar mais cedo, ou no horário normal, para contar 100% da folga.</p>' +
+            '<div class="field"><label for="oN">Observação</label><input id="oN" name="note" maxlength="120"></div>';
+          openSheet(
+            "Registrar folga",
+            "O dia entra na escala como folga.",
+            formWrap(
+              "off",
+              body,
+              '<button class="btn primary" type="submit">Salvar folga</button>'
+            )
+          );
+        }
+        async function saveOff(f) {
+          const fd = new FormData(f),
+            empId = fd.get("emp"),
+            date = fd.get("date"),
+            s = (fd.get("s") || "").trim(),
+            e = (fd.get("e") || "").trim(),
+            note = (fd.get("note") || "").trim();
+          const emp = S.emps.get(empId);
+          if (!emp) {
+            showErr(f, "Escolha a funcionária.");
+            return;
+          }
+          if (!date) {
+            showErr(f, "Escolha o dia.");
+            return;
+          }
+          if (s || e) {
+            const p = timeProblem(s, e, S.cfg.open, S.cfg.close);
+            if (p) {
+              showErr(f, p);
+              return;
+            }
+          }
+          if (cellFor(emp, date).type === "extra") {
+            showErr(
+              f,
+              "Esse dia tem folga trabalhada. Desfaça o pedido antes de marcar folga."
+            );
+            return;
+          }
+          const ok = await W(() =>
+            saveEntry(empId, date, { type: "off", s: s, e: e, note: note })
+          );
+          if (ok) {
+            closeSheet();
+            toast(
+              "Folga registrada para " + fmtShort(date) + ".",
+              waAct(
+                emp.name +
+                  " avisou folga em " +
+                  fmtShort(date) +
+                  (s && e ? ", conta " + s + " às " + e : "") +
+                  "."
+              )
+            );
+          }
+        }
+        function reqInfo(f) {
+          const el = f.querySelector("#rqInfo");
+          if (!el) return;
+          const date = f.elements.date.value,
+            notice = f.elements.notice.value,
+            empId = f.elements.emp.value;
+          if (!date || !notice) {
+            el.innerHTML = "";
+            return;
+          }
+          const dl = prevBiz(date, S.cfg.biz),
+            late = notice > dl;
+          let h =
+            '<div class="note ' +
+            (late ? "w" : "g") +
+            '"><b>' +
+            (late ? "Fora do prazo" : "Dentro do prazo") +
+            "</b><span>O aviso valia até " +
+            fmtShort(dl) +
+            (late ? ". Vai para o relatório como exceção." : ".") +
+            "</span></div>";
+          const emp = S.emps.get(empId);
+          if (emp && cellFor(emp, date).type !== "off")
+            h +=
+              '<div class="note c" style="margin-top:8px"><b>Esse dia já está na escala.</b><span>Escolha um dia de folga.</span></div>';
+          el.innerHTML = h;
+        }
+        function openExtra(empId, date) {
+          const emp = S.emps.get(empId) || emps()[0];
+          if (!emp) {
+            toast("Cadastre a equipe primeiro.");
+            return;
+          }
+          const dh = defHours(emp, date || "");
+          const body =
+            '<div class="field"><label for="rqEmp">Funcionária</label><select id="rqEmp" name="emp">' +
+            empOptions(emp.id) +
+            "</select></div>" +
+            '<div class="field"><label for="rqDate">Dia da folga em que vai trabalhar</label><input id="rqDate" type="date" name="date" value="' +
+            esc(date || "") +
+            '"></div>' +
+            '<div class="field"><label for="rqNotice">Dia em que ela avisou</label><input id="rqNotice" type="date" name="notice" max="' +
+            today() +
+            '" value="' +
+            today() +
+            '"><span class="hint">Se o aviso foi dado antes, troque a data. O prazo conta a partir dela.</span></div>' +
+            '<div id="rqInfo" style="margin-bottom:14px"></div>' +
+            '<div class="row2"><div class="field"><label for="rqS">Início</label><input id="rqS" type="time" name="s" value="' +
+            esc(dh.s) +
+            '"></div><div class="field"><label for="rqE">Fim</label><input id="rqE" type="time" name="e" value="' +
+            esc(dh.e) +
+            '"></div></div>' +
+            '<div class="field"><label for="rqN">Observação</label><input id="rqN" name="note" maxlength="120"></div>';
+          openSheet(
+            "Aviso de folga trabalhada",
+            "Entra na escala assim que for salvo.",
+            formWrap(
+              "req",
+              body,
+              '<button class="btn primary" type="submit">Registrar aviso</button>',
+              "reqForm"
+            )
+          );
+          reqInfo($("reqForm"));
+        }
+        async function saveReq(f) {
+          const fd = new FormData(f),
+            empId = fd.get("emp"),
+            date = fd.get("date"),
+            notice = fd.get("notice"),
+            s = (fd.get("s") || "").trim(),
+            e = (fd.get("e") || "").trim(),
+            note = (fd.get("note") || "").trim();
+          const emp = S.emps.get(empId);
+          if (!emp) {
+            showErr(f, "Escolha a funcionária.");
+            return;
+          }
+          if (!date) {
+            showErr(f, "Escolha o dia da folga.");
+            return;
+          }
+          if (!notice || notice > today()) {
+            showErr(
+              f,
+              "Informe o dia em que ela avisou. Não pode ser uma data futura."
+            );
+            return;
+          }
+          if (cellFor(emp, date).type !== "off") {
+            showErr(f, "Esse dia já está na escala. Escolha um dia de folga.");
+            return;
+          }
+          if (
+            [...S.reqs.values()].some(
+              (r) =>
+                r.emp === empId && r.date === date && r.status === "approved"
+            )
+          ) {
+            showErr(f, "Já existe um aviso para esse dia.");
+            return;
+          }
+          const p = timeProblem(s, e, S.cfg.open, S.cfg.close);
+          if (p) {
+            showErr(f, p);
+            return;
+          }
+          const dl = prevBiz(date, S.cfg.biz),
+            onTime = notice <= dl,
+            id = newId("r");
+          const ok = await W(async () => {
+            await saveEntry(empId, date, {
+              type: "extra",
+              s: s,
+              e: e,
+              note: note,
+              reqId: id,
+            });
+            await S.db.doc("requests/" + id).set({
+              emp: empId,
+              date: date,
+              s: s,
+              e: e,
+              note: note,
+              noticeDate: notice,
+              loggedAt: new Date().toISOString(),
+              deadline: dl,
+              onTime: onTime,
+              status: "approved",
+              byId: S.meId || null,
+            });
+          });
+          if (ok) {
+            closeSheet();
+            toast(
+              onTime
+                ? "Aviso registrado. O dia entrou na escala."
+                : "Aviso registrado como fora do prazo. O dia entrou na escala.",
+              waAct(
+                emp.name +
+                  " vai trabalhar na folga em " +
+                  fmtShort(date) +
+                  ", " +
+                  s +
+                  " às " +
+                  e +
+                  ". " +
+                  (onTime ? "Aviso no prazo." : "Aviso fora do prazo.")
+              )
+            );
+          }
+        }
+        function openEmp(id) {
+          const emp = id ? S.emps.get(id) : null;
+          if (id && !emp) return;
+          const pat = emp ? emp.pattern || {} : null;
+          const rows = ORDER.map((d) => {
+            const p = pat ? pat[d] : null,
+              on = pat ? !!(p && p.s) : d !== 0;
+            return (
+              '<div class="prow"><label class="chk"><input type="checkbox" name="d' +
+              d +
+              '"' +
+              (on ? " checked" : "") +
+              ">" +
+              LAB[d] +
+              '</label><input type="time" name="s' +
+              d +
+              '" value="' +
+              esc(p ? p.s : on && !emp ? S.cfg.open : "") +
+              '"' +
+              (on ? "" : " disabled") +
+              ' aria-label="Início ' +
+              LAB[d] +
+              '"><span>às</span><input type="time" name="e' +
+              d +
+              '" value="' +
+              esc(p ? p.e : "") +
+              '"' +
+              (on ? "" : " disabled") +
+              ' aria-label="Fim ' +
+              LAB[d] +
+              '"></div>'
+            );
+          }).join("");
+          const body =
+            '<input type="hidden" name="id" value="' +
+            esc(id || "") +
+            '">' +
+            '<div class="field"><label for="mName">Nome</label><input id="mName" name="name" value="' +
+            esc(emp ? emp.name : "") +
+            '" maxlength="60"></div>' +
+            '<div class="row2"><div class="field"><label for="mRole">Setor</label><input id="mRole" name="role" list="roles" value="' +
+            esc(emp ? emp.role || "" : "") +
+            '" maxlength="40"><datalist id="roles"><option value="Caixa"><option value="Repositora"><option value="Padaria"><option value="Açougue"><option value="Hortifruti"><option value="Fiscal de caixa"><option value="Limpeza"></datalist></div>' +
+            '<div class="field"><label for="mTurno">Turno</label><select id="mTurno" name="turno"><option value="manha"' +
+            (!emp || emp.turno !== "tarde" ? " selected" : "") +
+            '>Manhã</option><option value="tarde"' +
+            (emp && emp.turno === "tarde" ? " selected" : "") +
+            ">Tarde</option></select></div></div>" +
+            '<div class="field"><span class="lab">Horário padrão da semana</span><span class="hint">Desmarque o dia de folga. Domingo e qualquer outro dia aceitam horário próprio.</span></div>' +
+            rows +
+            '<button class="btn sm ghost" type="button" data-act="empFill">Repetir o 1º horário nos outros dias marcados</button>';
+          const foot =
+            '<button class="btn primary" type="submit">' +
+            (emp ? "Salvar" : "Cadastrar") +
+            "</button>" +
+            (emp
+              ? '<button class="btn danger" type="button" data-act="archiveEmp" data-id="' +
+                esc(id) +
+                '">Arquivar</button>'
+              : "");
+          openSheet(
+            emp ? esc(emp.name) : "Nova funcionária",
+            "",
+            formWrap("emp", body, foot, "empForm")
+          );
+        }
+        async function saveEmp(f) {
+          const fd = new FormData(f),
+            id = fd.get("id"),
+            name = (fd.get("name") || "").trim();
+          if (!name) {
+            showErr(f, "Informe o nome.");
+            return;
+          }
+          const pat = {};
+          for (const d of ORDER) {
+            if (!fd.get("d" + d)) continue;
+            const s = fd.get("s" + d),
+              e = fd.get("e" + d),
+              p = timeProblem(s, e, S.cfg.open, S.cfg.close);
+            if (p) {
+              showErr(f, LAB[d] + ": " + p);
+              return;
+            }
+            pat[d] = { s: s, e: e };
+          }
+          const old = id ? S.emps.get(id) : null;
+          const doc = Object.assign(
+            {},
+            old
+              ? empDoc(old)
+              : { active: true, created: new Date().toISOString() },
+            {
+              name: name,
+              role: (fd.get("role") || "").trim(),
+              turno: fd.get("turno"),
+              pattern: pat,
+            }
+          );
+          const ok = await W(() =>
+            S.db.doc("emps/" + (id || newId("e"))).set(doc)
+          );
+          if (ok) {
+            closeSheet();
+            toast(id ? "Dados salvos." : "Funcionária cadastrada.");
+          }
+        }
+        async function saveCfg(f) {
+          const fd = new FormData(f),
+            open = fd.get("open"),
+            close = fd.get("close"),
+            tol = parseInt(fd.get("tol"), 10),
+            biz = fd.getAll("biz").map(Number);
+          if (!isTime(open) || !isTime(close) || toMin(close) <= toMin(open)) {
+            showErr(f, "A abertura precisa ser antes do fechamento.");
+            return;
+          }
+          if (isNaN(tol) || tol < 0 || tol > 120) {
+            showErr(f, "A tolerância vai de 0 a 120 minutos.");
+            return;
+          }
+          if (!biz.length) {
+            showErr(f, "Marque pelo menos um dia útil.");
+            return;
+          }
+          const wa = String(fd.get("gerenteWa") || "").replace(/\D/g, "");
+          if (wa && (wa.length < 10 || wa.length > 13)) {
+            showErr(
+              f,
+              "Informe o WhatsApp da gerente com DDD, por exemplo (11) 91234-5678."
+            );
+            return;
+          }
+          const ok = await W(() =>
+            S.db.doc("config/main").set({
+              name: (fd.get("name") || "").trim() || DEF.name,
+              open: open,
+              close: close,
+              tol: tol,
+              biz: biz,
+              fiscal: (fd.get("fiscal") || "").trim(),
+              gerente: (fd.get("gerente") || "").trim(),
+              gerenteWa: wa,
+            })
+          );
+          if (ok) {
+            const e = f.querySelector(".err");
+            e.hidden = true;
+            toast("Ajustes salvos.");
+          }
+        }
+        const FORMS = {
+          cell: (f) => saveCell(f, false),
+          off: saveOff,
+          req: saveReq,
+          emp: saveEmp,
+          cfg: saveCfg,
+        };
+
+        /* ---------- ações ---------- */
+        const A = {
+          nav(d) {
+            S.view = d.v;
+            if (d.v !== "hoje" && !S.day) S.day = today();
+            ensureEntries();
+            render();
+            window.scrollTo(0, 0);
+          },
+          mode(d) {
+            S.mode = d.m;
+            render();
+          },
+          prev() {
+            stepDay(-1);
+            ensureEntries();
+            render();
+          },
+          next() {
+            stepDay(1);
+            ensureEntries();
+            render();
+          },
+          today() {
+            S.day = today();
+            ensureEntries();
+            render();
+          },
+          setDay(d) {
+            S.day = d.d;
+            render();
+          },
+          closeSheet() {
+            closeSheet();
+          },
+          openCell(d) {
+            openCell(d.emp, d.date);
+          },
+          openOff() {
+            closeSheet();
+            openOff();
+          },
+          openExtra(d) {
+            closeSheet();
+            openExtra(d.emp, d.date);
+          },
+          openEmp(d) {
+            openEmp(d.id);
+          },
+          empFill() {
+            const f = $("empForm");
+            let src = null;
+            for (const d of ORDER) {
+              const c = f.elements["d" + d];
+              if (c && c.checked) {
+                if (!src) {
+                  src = d;
+                } else {
+                  f.elements["s" + d].value = f.elements["s" + src].value;
+                  f.elements["e" + d].value = f.elements["e" + src].value;
+                }
+              }
+            }
+          },
+          async arrive(d) {
+            const emp = S.emps.get(d.id);
+            if (!emp || !canEditEmp(d.id)) return;
+            const t = today(),
+              c = cellFor(emp, t);
+            if (c.type === "off") {
+              toast("Hoje é folga. Para trabalhar, envie um pedido.");
+              return;
+            }
+            if (c.arrival) {
+              toast("Chegada já registrada às " + c.arrival + ".");
+              return;
+            }
+            const hm = nowHM(),
+              delta = toMin(hm) - toMin(c.s);
+            const ok = await W(() =>
+              saveEntry(emp.id, t, {
+                type: c.type,
+                s: c.s,
+                e: c.e,
+                arrival: hm,
+                note: c.note,
+                reqId: c.reqId,
+              })
+            );
+            if (ok)
+              toast(
+                "Chegada registrada às " +
+                  hm +
+                  (delta > (+S.cfg.tol || 0)
+                    ? " (" + delta + " min depois do previsto)"
+                    : "") +
+                  ".",
+                waAct(
+                  emp.name + " chegou às " + hm + " (previsto " + c.s + ")."
+                ) +
+                  '<button data-act="openCell" data-emp="' +
+                  esc(emp.id) +
+                  '" data-date="' +
+                  t +
+                  '">Ajustar</button>'
+              );
+          },
+          saveRepeat() {
+            const f = $("cellForm");
+            if (f && !f.dataset.busy) {
+              f.dataset.busy = "1";
+              saveCell(f, true).finally(() => {
+                delete f.dataset.busy;
+              });
+            }
+          },
+          async clearCell() {
+            const f = $("cellForm");
+            if (!f) return;
+            const ok = await W(() =>
+              S.db
+                .doc(
+                  "entries/" +
+                    f.elements.emp.value +
+                    "_" +
+                    f.elements.date.value
+                )
+                .delete()
+            );
+            if (ok) {
+              closeSheet();
+              toast("O dia voltou ao horário padrão.");
+            }
+          },
+          async decide(d) {
+            const r = S.reqs.get(d.id);
+            if (!r || !mgr()) return;
+            const st = d.s,
+              key = r.emp + "_" + r.date;
+            const ok = await W(async () => {
+              if (st === "approved")
+                await saveEntry(r.emp, r.date, {
+                  type: "extra",
+                  s: r.s,
+                  e: r.e,
+                  reqId: r.id,
+                });
+              else {
+                const sn = await S.db.doc("entries/" + key).get();
+                if (sn.exists && sn.data().reqId === r.id)
+                  await S.db.doc("entries/" + key).delete();
+              }
+              await S.db.doc("requests/" + r.id).update({
+                status: st,
+                decidedAt: st === "pending" ? null : new Date().toISOString(),
+                decidedById: st === "pending" ? null : S.meId || null,
+              });
+            });
+            if (ok)
+              toast(
+                st === "approved"
+                  ? "Pedido aprovado. O dia entrou na escala."
+                  : st === "declined"
+                  ? "Pedido recusado."
+                  : "Pedido reaberto."
+              );
+          },
+          async archiveEmp(d, el) {
+            if (!el.dataset.armed) {
+              el.dataset.armed = "1";
+              el.textContent = "Confirmar arquivamento";
+              return;
+            }
+            const e = S.emps.get(d.id);
+            if (!e) return;
+            const n = empDoc(e);
+            n.active = false;
+            const ok = await W(() => S.db.doc("emps/" + d.id).set(n));
+            if (ok) {
+              closeSheet();
+              toast(
+                "Funcionária arquivada. Ela some da escala, o histórico fica."
+              );
+            }
+          },
+          async restoreEmp(d) {
+            const e = S.emps.get(d.id);
+            if (!e) return;
+            const n = empDoc(e);
+            n.active = true;
+            const ok = await W(() => S.db.doc("emps/" + d.id).set(n));
+            if (ok) toast("Funcionária reativada.");
+          },
+          rep(d) {
+            S.rep = d.m;
+            ensureEntries();
+            render();
+          },
+          send() {
+            openSend();
+          },
+          pdf() {
+            if (!S.dl) {
+              toast("Este aparelho não consegue salvar arquivos aqui.");
+              return;
+            }
+            const rg = repRange();
+            let data;
+            try {
+              data = makePdf(buildReport(rg));
+            } catch (e) {
+              toast("Não foi possível montar o PDF.");
+              return;
+            }
+            S.dl
+              .save({
+                filename: "escala-" + rg.nome + "-" + rg.key.slice(2) + ".pdf",
+                data: data,
+              })
+              .then(
+                () => toast("PDF salvo. Anexe na conversa com a gerente."),
+                (e) => {
+                  if (!e || e.code !== "declined")
+                    toast("Não foi possível salvar o PDF neste aparelho.");
+                }
+              );
+          },
+          async waSent() {
+            const rg = repRange();
+            const ok = await W(() =>
+              S.db.doc("reports/" + rg.key).set({
+                forwardedAt: new Date().toISOString(),
+                byId: S.meId || null,
+                period: S.rep,
+                from: rg.a,
+                to: rg.b,
+              })
+            );
+            const el = $("sendState");
+            if (ok && el) el.textContent = "Marcado como encaminhado agora.";
+          },
+          copyRep() {
+            copyText(reportText(buildReport(repRange())), "Relatório copiado.");
+          },
+          async csvRep() {
+            if (!S.dl) return;
+            const rg = repRange();
+            try {
+              await S.dl.save({
+                filename: "escala-" + rg.key + ".csv",
+                data: reportCSV(buildReport(rg)),
+              });
+            } catch (e) {
+              if (!e || e.code !== "declined")
+                toast("Não foi possível baixar a planilha neste aparelho.");
+            }
+          },
+        };
+        document.addEventListener("click", (e) => {
+          const el = e.target.closest("[data-act]");
+          if (!el) return;
+          const fn = A[el.dataset.act];
+          if (!fn) return;
+          if (el.tagName !== "A") e.preventDefault();
+          fn(el.dataset, el);
+        });
+        document.addEventListener("submit", async (e) => {
+          const f = e.target.closest("form[data-form]");
+          if (!f) return;
+          e.preventDefault();
+          if (f.dataset.busy) return;
+          f.dataset.busy = "1";
+          try {
+            await FORMS[f.dataset.form](f);
+          } finally {
+            delete f.dataset.busy;
+          }
+        });
+        document.addEventListener("change", (e) => {
+          const t = e.target,
+            f = t.form;
+          if (!f) return;
+          if (f.dataset.form === "cell" && t.name === "type") syncCell(f);
+          if (f.dataset.form === "emp" && /^d\d$/.test(t.name)) {
+            const d = t.name.slice(1);
+            f.elements["s" + d].disabled = !t.checked;
+            f.elements["e" + d].disabled = !t.checked;
+          }
+          if (
+            (f.dataset.form === "off" || f.dataset.form === "req") &&
+            (t.name === "emp" || t.name === "date") &&
+            !f.dataset.dirty
+          ) {
+            const h = defHours(
+              S.emps.get(f.elements.emp.value),
+              f.elements.date.value
+            );
+            f.elements.s.value = h.s || "";
+            f.elements.e.value = h.e || "";
+          }
+        });
+        document.addEventListener("input", (e) => {
+          const t = e.target,
+            f = t.form;
+          if (!f) return;
+          if (f.dataset.form === "req") reqInfo(f);
+          if (
+            (f.dataset.form === "off" || f.dataset.form === "req") &&
+            (t.name === "s" || t.name === "e")
+          )
+            f.dataset.dirty = "1";
+        });
+        $("scrim").addEventListener("click", closeSheet);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeSheet();
+            return;
+          }
+          if (e.metaKey || e.ctrlKey || e.altKey || S.sheet) return;
+          const t = e.target;
+          if (
+            t &&
+            t.closest &&
+            t.closest("input,textarea,select,[contenteditable]")
+          )
+            return;
+          const k = e.key.toLowerCase();
+          if (k === "h") A.nav({ v: "hoje" });
+          else if (k === "e") A.nav({ v: "escala" });
+          else if (k === "p") A.nav({ v: "pedidos" });
+          else if (k === "r") A.nav({ v: "relatorio" });
+          else if (k === "f" && mgr() && S.ready.emps) openOff();
+          else if (k === "t" && mgr() && S.ready.emps) openExtra("", "");
+          else if (
+            e.key === "ArrowLeft" &&
+            (S.view === "escala" || S.view === "relatorio")
+          )
+            A.prev();
+          else if (
+            e.key === "ArrowRight" &&
+            (S.view === "escala" || S.view === "relatorio")
+          )
+            A.next();
+        });
+        setInterval(() => {
+          if (S.view === "hoje" && !S.sheet && S.ready.entries) render();
+        }, 30000);
+
+        /* ---------- início ---------- */
+        const firebaseConfig = {
+          apiKey: "AIzaSyB2vGN2zQWNioRjRJxmpDGHNasl5TWSvWA",
+          authDomain: "escala-superville.firebaseapp.com",
+          projectId: "escala-superville",
+          storageBucket: "escala-superville.firebasestorage.app",
+          messagingSenderId: "1068421771091",
+          appId: "1:1068421771091:web:0ace8ead920cc34be43ba6",
+          measurementId: "G-8E8Q55GHP2",
+        };
+
+        const EDITORES = ["fiscal@superville.com"];
+
+        firebase.initializeApp(firebaseConfig);
+        S.db = firebase.firestore();
+
+        // Faz o download de PDF e planilha CSV funcionar direto no navegador
+        S.dl = {
+          save: async ({ filename, data }) => {
+            const isPdf = filename.endsWith(".pdf");
+            const blob = new Blob([data], {
+              type: isPdf ? "application/pdf" : "text/csv;charset=utf-8;",
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+          },
+        };
+
+        let conectado = false;
+        const inicioApp = Date.now();
+
+        function esconderSplash() {
+          const sp = $("splash");
+          if (!sp || sp.classList.contains("hide")) return;
+          const espera = Math.max(0, 1400 - (Date.now() - inicioApp));
+          setTimeout(() => sp.classList.add("hide"), espera);
+        }
+
+        firebase.auth().onAuthStateChanged((user) => {
+          const loginBox = $("loginBox");
+          const frame = $("frame");
+          const tabbar = $("tabbar");
+
+          if (!user) {
+            frame.hidden = true;
+            tabbar.style.display = "none";
+            loginBox.hidden = false;
+            esconderSplash();
+            return;
+          }
+
+          loginBox.hidden = true;
+          frame.hidden = false;
+          tabbar.style.display = "";
+
+          const email = (user.email || "").toLowerCase();
+          S.meId = user.uid;
+          S.meName = email.split("@")[0];
+          S.canWrite = EDITORES.includes(email);
+
+          if (!conectado) {
+            conectado = true;
+            subscribe();
+          }
+          render();
+          esconderSplash();
+        });
+
+        $("loginForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const err = $("loginErr");
+          err.hidden = true;
+          try {
+            await firebase
+              .auth()
+              .signInWithEmailAndPassword(
+                $("lEmail").value.trim(),
+                $("lPass").value
+              );
+          } catch (ex) {
+            err.textContent = "E-mail ou senha incorretos.";
+            err.hidden = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
